@@ -65,9 +65,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg">
-    <img alt="贡献星轨 · Contribution Orbit" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg?v=observatory">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg?v=observatory">
+    <img alt="贡献星轨 · Contribution Orbit" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg?v=observatory" width="100%">
   </picture>
 </p>
 
