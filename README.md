@@ -2,55 +2,79 @@
   <img src="./assets/banner.webp" alt="从晨曦到夜色" width="100%">
 </p>
 
-<h1 align="center">枳生 ZhiSheng</h1>
-
-<p align="center"><strong>看天气，也看见天空。</strong></p>
-
 <p align="center">
-  独立开发者 · 枳生天气作者<br>
-  做免费、干净、不用登录的软件，能开源的都开源。
+  <a href="https://github.com/zhishengplus">
+    <img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+SC&amp;weight=700&amp;size=30&amp;duration=3200&amp;pause=1200&amp;color=7DD3FC&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=看天气，也看见天空。;枳生天气作者 · 独立开发者;免费开源 · 无广告 · 无登录" alt="Typing SVG">
+  </a>
 </p>
 
 <p align="center">
   <a href="https://zhishengweather.site/"><img src="https://img.shields.io/badge/官网-zhishengweather.site-0B3B5B?style=flat-square" alt="官网"></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather"><img src="https://img.shields.io/github/stars/zhishengplus/ZhishengWeather?style=flat-square&color=1F6FEB&label=枳生天气%20Stars" alt="枳生天气 Stars"></a>
-  <a href="https://github.com/zhishengplus?tab=followers"><img src="https://img.shields.io/github/followers/zhishengplus?style=flat-square&color=555555&label=Followers" alt="Followers"></a>
+  <a href="https://github.com/zhishengplus/ZhishengWeather"><img src="https://img.shields.io/github/stars/zhishengplus/ZhishengWeather?style=flat-square&amp;color=1F6FEB&amp;label=ZhishengWeather%20Stars" alt="Stars"></a>
+  <a href="https://github.com/zhishengplus?tab=followers"><img src="https://img.shields.io/github/followers/zhishengplus?style=flat-square&amp;color=555555&amp;label=Followers" alt="Followers"></a>
+  <img src="https://komarev.com/ghpvc/?username=zhishengplus&amp;style=flat-square&amp;color=0B3B5B&amp;label=Profile%20views" alt="Profile views">
 </p>
 
----
+<table align="center" border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td width="52%" valign="top">
+      <h3>关于我</h3>
+      <p>独立开发者，主要在做 <strong>枳生天气</strong> —— 一款免费开源的 Android 天气 App。</p>
+      <p>没有广告，不用登录。天空从晨曦变到夜色，出门前知道今天穿什么。</p>
+      <p>多数据源对照、逐时逐日预报、短时降水、生活指数、台风追踪、卫星云图、桌面小部件，都在里面。</p>
+      <p>iOS 版正在移植中，功能、界面、数据口径与安卓一一对应。</p>
+      <p><strong><a href="https://github.com/zhishengplus/ZhishengWeather">仓库</a> · <a href="https://zhishengweather.site/">官网下载</a></strong></p>
+    </td>
+    <td width="48%" valign="top" align="center">
+      <img src="https://github-readme-stats.vercel.app/api?username=zhishengplus&amp;show_icons=true&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;icon_color=F5C97B&amp;text_color=E6EDF3" alt="GitHub Stats" width="100%">
+      <img src="https://github-readme-streak-stats.herokuapp.com/?user=zhishengplus&amp;theme=dark&amp;background=0B1220&amp;ring=F5C97B&amp;fire=F5C97B&amp;currStreakLabel=7DD3FC&amp;hide_border=true" alt="GitHub Streak" width="100%">
+    </td>
+  </tr>
+</table>
 
-## 枳生天气
+<h3 align="center">代表项目</h3>
 
-一款免费开源的 Android 天气 App。没有广告，不用登录，天空从晨曦变到夜色，出门前知道今天穿什么。
+<p align="center">
+  <a href="https://github.com/zhishengplus/ZhishengWeather">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=zhishengplus&amp;repo=ZhishengWeather&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="枳生天气" width="49%">
+  </a>
+  <a href="https://github.com/zhishengplus/dsh-project-bookshelf">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=zhishengplus&amp;repo=dsh-project-bookshelf&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="项目书架" width="49%">
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/zhishengplus/yeyi-translator">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=zhishengplus&amp;repo=yeyi-translator&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="雅译" width="49%">
+  </a>
+  <a href="https://github.com/zhishengplus/ZhishengTag">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=zhishengplus&amp;repo=ZhishengTag&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="枳生 AI 桌签" width="49%">
+  </a>
+</p>
 
-多数据源对照 · 逐时逐日预报 · 短时降水 · 生活指数 · 台风追踪 · 卫星云图 · 桌面小部件
+<h3 align="center">技术栈</h3>
 
-**[仓库](https://github.com/zhishengplus/ZhishengWeather) · [官网下载](https://zhishengweather.site/)**
-
-iOS 版正在移植中，功能、界面、数据口径与安卓一一对应。
-
-## 其他项目
-
-| 项目 | 说明 |
-| --- | --- |
-| [项目书架](https://github.com/zhishengplus/dsh-project-bookshelf) | 把 DSH 工作区变成书架，项目和会话按章节接着聊 |
-| [雅译 Yeyi](https://github.com/zhishengplus/yeyi-translator) | 开源的 AI 网页翻译 Chrome 插件 |
-| [枳生 AI 桌签](https://github.com/zhishengplus/ZhishengTag) | Windows 环装便签工作台，录音、摘要、待办和每日计划 |
-
-## 技术栈
-
-<p>
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android">
-  <img src="https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white" alt="Swift">
-  <img src="https://img.shields.io/badge/iOS-000000?style=flat-square&logo=apple&logoColor=white" alt="iOS">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript">
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,swift,apple,js,html,css,git,github,linux,vscode" alt="Skills">
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=zhishengplus&show_icons=true&hide_border=true&bg_color=0B1220&title_color=7DD3FC&icon_color=F5C97B&text_color=E6EDF3" alt="GitHub Stats" height="160">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zhishengplus&amp;layout=compact&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="Top Languages" height="150">
 </p>
 
----
+<p align="center">
+  <img src="https://github-profile-trophy.vercel.app/?username=zhishengplus&amp;theme=darkhub&amp;no-frame=true&amp;column=6&amp;margin-w=12" alt="Trophy">
+</p>
+
+<h3 align="center">贡献足迹</h3>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg">
+  <img alt="贡献贪吃蛇" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg">
+</picture>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0B1220&amp;height=110&amp;section=footer" alt="">
+</p>
 
 <p align="center">有问题或者建议，直接在对应仓库开 Issue 就行。</p>
