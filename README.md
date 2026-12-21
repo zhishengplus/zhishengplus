@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/zhishengplus">
-    <img src="https://readme-typing-svg.demolab.com?font=Noto+Sans+SC&amp;weight=700&amp;size=30&amp;duration=3200&amp;pause=1200&amp;color=7DD3FC&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=看天气，也看见天空。;枳生天气作者 · 独立开发者;免费开源 · 无广告 · 无登录" alt="Typing SVG">
+    <img src="https://readme-typing-svg.herokuapp.com?font=Noto+Sans+SC&amp;weight=700&amp;size=30&amp;duration=3200&amp;pause=1200&amp;color=7DD3FC&amp;center=true&amp;vCenter=true&amp;width=760&amp;lines=%E7%9C%8B%E5%A4%A9%E6%B0%94%EF%BC%8C%E4%B9%9F%E7%9C%8B%E8%A7%81%E5%A4%A9%E7%A9%BA%E3%80%82%3B%E6%9E%B3%E7%94%9F%E5%A4%A9%E6%B0%94%E4%BD%9C%E8%80%85%20%C2%B7%20%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85%3B%E5%85%8D%E8%B4%B9%E5%BC%80%E6%BA%90%20%C2%B7%20%E6%97%A0%E5%B9%BF%E5%91%8A%20%C2%B7%20%E6%97%A0%E7%99%BB%E5%BD%95" alt="Typing SVG">
   </a>
 </p>
 
@@ -62,7 +62,7 @@
 </p>
 
 <p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=zhishengplus&amp;theme=darkhub&amp;no-frame=true&amp;column=6&amp;margin-w=12" alt="Trophy">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=zhishengplus&amp;theme=github_dark" alt="Profile Details" width="100%">
 </p>
 
 <h3 align="center">贡献足迹</h3>
