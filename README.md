@@ -15,24 +15,29 @@
   <img src="https://komarev.com/ghpvc/?username=zhishengplus&amp;style=flat-square&amp;color=0B3B5B&amp;label=Profile%20views" alt="Profile views">
 </p>
 
-<table align="center" border="0" cellpadding="0" cellspacing="0">
-  <tr>
-    <td width="52%" valign="top">
-      <h3>关于我</h3>
-      <p>独立开发者，主要在做 <strong>枳生天气</strong> —— 一款免费开源的 Android 天气 App。</p>
-      <p>没有广告，不用登录。天空从晨曦变到夜色，出门前知道今天穿什么。</p>
-      <p>多数据源对照、逐时逐日预报、短时降水、生活指数、台风追踪、卫星云图、桌面小部件，都在里面。</p>
-      <p>iOS 版正在移植中，功能、界面、数据口径与安卓一一对应。</p>
-      <p><strong><a href="https://github.com/zhishengplus/ZhishengWeather">仓库</a> · <a href="https://zhishengweather.site/">官网下载</a></strong></p>
-    </td>
-    <td width="48%" valign="top" align="center">
-      <img src="https://github-readme-stats.vercel.app/api?username=zhishengplus&amp;show_icons=true&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;icon_color=F5C97B&amp;text_color=E6EDF3" alt="GitHub Stats" width="100%">
-      <img src="https://github-readme-streak-stats.herokuapp.com/?user=zhishengplus&amp;theme=dark&amp;background=0B1220&amp;ring=F5C97B&amp;fire=F5C97B&amp;currStreakLabel=7DD3FC&amp;hide_border=true" alt="GitHub Streak" width="100%">
-    </td>
-  </tr>
-</table>
+<br>
 
-<h3 align="center">代表项目</h3>
+<h2 align="center">关于我</h2>
+
+<p align="center">
+  独立开发者，主要在做 <strong>枳生天气</strong> —— 一款免费开源的 Android 天气 App。<br>
+  没有广告，不用登录。多数据源对照、逐时逐日预报、短时降水、生活指数、<br>
+  台风追踪、卫星云图、桌面小部件，都在里面。iOS 版正在移植中，<br>
+  功能、界面、数据口径与安卓一一对应。
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/zhishengplus/ZhishengWeather">仓库</a> · <a href="https://zhishengweather.site/">官网下载</a></strong>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=zhishengplus&amp;show_icons=true&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;icon_color=F5C97B&amp;text_color=E6EDF3" alt="GitHub Stats" width="49%">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=zhishengplus&amp;theme=dark&amp;background=0B1220&amp;ring=F5C97B&amp;fire=F5C97B&amp;currStreakLabel=7DD3FC&amp;hide_border=true" alt="GitHub Streak" width="49%">
+</p>
+
+<br>
+
+<h2 align="center">代表项目</h2>
 
 <p align="center">
   <a href="https://github.com/zhishengplus/ZhishengWeather">
@@ -51,30 +56,24 @@
   </a>
 </p>
 
-<h3 align="center">技术栈</h3>
+<br>
+
+<h2 align="center">技术栈</h2>
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,swift,apple,js,html,css,git,github,linux,vscode" alt="Skills">
 </p>
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=zhishengplus&amp;layout=compact&amp;hide_border=true&amp;bg_color=0B1220&amp;title_color=7DD3FC&amp;text_color=E6EDF3" alt="Top Languages" height="150">
-</p>
+<br>
 
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=zhishengplus&amp;theme=github_dark" alt="Profile Details" width="100%">
-</p>
-
-<h3 align="center">贡献足迹</h3>
+<h2 align="center">贡献足迹</h2>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg">
-  <img alt="贡献贪吃蛇" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg">
+  <img alt="贡献贪吃蛇" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg" width="100%">
 </picture>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&amp;color=0B1220&amp;height=110&amp;section=footer" alt="">
-</p>
+<br>
 
 <p align="center">有问题或者建议，直接在对应仓库开 Issue 就行。</p>
