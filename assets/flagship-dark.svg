@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288" role="img" aria-label="枳生天气 ZhishengWeather — ★ 359">
+  <defs>
+    <clipPath id="flClip"><rect x="1" y="1" width="898" height="286" rx="20"/></clipPath>
+    <linearGradient id="flBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091325"/>
+      <stop offset="58%" stop-color="#0e1d36"/>
+      <stop offset="100%" stop-color="#132846"/>
+    </linearGradient>
+    <radialGradient id="flAura" cx="76%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#8ec9c2" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0e1d36" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="phoneBg" x1="0%" y1="0%" x2="20%" y2="100%">
+      <stop offset="0%" stop-color="#0c1b33"/>
+      <stop offset="55%" stop-color="#152b4c"/>
+      <stop offset="100%" stop-color="#1c385e"/>
+    </linearGradient>
+    <linearGradient id="curveFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e9b77c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e9b77c" stop-opacity="0.01"/>
+    </linearGradient>
+    <radialGradient id="miniSun" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fff4d2"/>
+      <stop offset="100%" stop-color="#e39c44"/>
+    </radialGradient>
+    <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8ec9c2"/>
+      <stop offset="60%" stop-color="#e9b77c"/>
+      <stop offset="100%" stop-color="#f7ddb5"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#040a14" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <style>
+    .pulse { animation: flPulse 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes flPulse { 0%,100% { opacity: .65; transform: scale(.92); } 50% { opacity: 1; transform: scale(1.1); } }
+    .miniCloud { animation: mcDrift 9s ease-in-out infinite; }
+    @keyframes mcDrift { 0%,100% { transform: translateX(0px); } 50% { transform: translateX(6px); } }
+    .beacon { animation: bPulse 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes bPulse { 0%,100% { opacity: .6; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.25); } }
+    .shimmer { animation: shim 3.4s ease-in-out infinite; }
+    @keyframes shim { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
+  </style>
+
+  <g clip-path="url(#flClip)">
+    <rect width="900" height="288" fill="url(#flBg)"/>
+    <rect width="900" height="288" fill="url(#flAura)"/>
+
+    <circle cx="705" cy="144" r="148" fill="none" stroke="#9fbedb" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="3 6"/>
+    <circle cx="705" cy="144" r="198" fill="none" stroke="#9fbedb" stroke-opacity="0.06" stroke-width="1"/>
+
+    <!-- Top Eyebrow Row -->
+    <text x="40" y="40" fill="#8ec9c2" font-size="10.5" font-weight="600" letter-spacing="1.8" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">01 / FLAGSHIP WORK  ·  OPEN SOURCE · MIT</text>
+    <g transform="translate(362, 23)">
+      <rect x="0" y="0" width="142" height="24" rx="12" fill="#ffffff" fill-opacity="0.055" stroke="#e9b77c" stroke-opacity="0.42" stroke-width="1"/>
+      <text x="71" y="15.5" text-anchor="middle" fill="#eef5fa" font-size="11" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace"><tspan fill="#e9b77c">★ 359</tspan> · v0.1.7.3</text>
+    </g>
+
+    <!-- Editorial Title -->
+    <g fill="#eef5fa" aria-label="枳生天气"><path d="M44 609H322L372 676Q372 676 388 663Q403 650 424 631Q445 613 461 596Q457 580 435 580H52ZM195 609H291V593Q262 460 200 349Q139 237 41 149L28 161Q72 222 105 295Q137 368 160 448Q182 528 195 609ZM201 843 330 830Q329 819 322 811Q314 804 294 801V-54Q294 -59 283 -66Q272 -73 255 -78Q238 -84 220 -84H201ZM294 470Q350 448 382 423Q414 397 426 372Q439 347 436 326Q434 306 422 294Q409 282 391 282Q373 282 354 299Q351 327 340 356Q328 386 313 414Q298 442 283 464ZM475 759V799L576 759H807L852 812L944 741Q939 735 930 730Q920 725 904 723V294Q904 290 882 280Q860 269 827 269H811V730H564V280Q564 275 545 265Q525 255 491 255H475ZM514 378H869V349H514ZM568 259 688 189Q684 182 673 178Q663 174 647 177Q587 87 510 22Q433 -43 347 -83L336 -72Q379 -36 422 15Q465 66 503 128Q541 191 568 259ZM739 245Q819 208 867 165Q916 123 939 82Q961 41 964 7Q966 -26 953 -47Q940 -68 918 -71Q896 -73 870 -52Q863 -4 841 48Q819 101 788 150Q758 200 727 239Z" transform="translate(40.00,108.00) scale(0.04000,-0.04000)"/><path d="M35 -9H786L850 71Q850 71 862 62Q873 53 891 39Q910 25 930 9Q950 -7 966 -22Q962 -38 938 -38H44ZM152 316H701L763 394Q763 394 774 385Q785 376 803 362Q821 349 841 333Q860 318 876 304Q873 288 849 288H160ZM212 600H735L797 675Q797 675 808 667Q819 659 836 646Q853 632 873 617Q892 602 909 587Q905 571 881 571H197ZM445 841 585 827Q583 817 575 809Q568 802 548 799V-24H445ZM229 810 371 766Q368 758 358 752Q349 746 331 746Q280 611 206 506Q131 401 40 332L27 341Q68 397 107 472Q145 547 177 633Q209 720 229 810Z" transform="translate(83.00,108.00) scale(0.04000,-0.04000)"/><path d="M539 736Q538 639 534 552Q530 465 517 387Q504 310 474 242Q444 174 390 115Q335 56 250 5Q165 -45 41 -86L31 -70Q155 -12 232 54Q309 119 350 194Q392 269 409 353Q425 438 428 533Q431 628 431 736ZM532 445Q544 383 573 323Q602 263 653 206Q705 149 783 100Q862 51 973 12L971 0Q935 -6 912 -25Q890 -44 883 -85Q783 -37 717 26Q651 89 610 159Q569 230 547 302Q525 374 515 441ZM789 817Q789 817 800 809Q811 800 829 786Q846 773 865 757Q885 742 901 728Q897 712 872 712H126L118 741H727ZM848 530Q848 530 859 521Q871 512 889 498Q906 485 926 469Q946 453 962 439Q958 423 933 423H67L58 452H786Z" transform="translate(126.00,108.00) scale(0.04000,-0.04000)"/><path d="M828 775Q828 775 838 768Q849 760 866 747Q883 734 901 719Q920 704 936 689Q932 673 908 673H240L254 702H769ZM762 643Q762 643 772 635Q782 627 798 615Q814 602 832 588Q850 573 864 560Q860 544 837 544H263L255 573H706ZM390 802Q386 794 377 788Q367 783 350 783Q294 647 217 540Q140 434 46 363L34 372Q77 428 118 505Q159 581 194 669Q229 757 251 848ZM725 437V408H162L153 437ZM647 437 696 491 795 414Q791 408 780 404Q770 400 755 398Q754 341 758 282Q762 223 776 171Q789 120 817 84Q845 48 890 35Q902 31 907 34Q912 36 916 44Q924 63 931 87Q938 110 945 136L957 135L951 15Q972 -6 977 -22Q982 -37 976 -51Q963 -79 932 -80Q900 -82 861 -68Q793 -46 752 1Q712 48 692 115Q672 182 665 264Q658 346 658 437Z" transform="translate(169.00,108.00) scale(0.04000,-0.04000)"/></g>
+    <text x="224" y="102" fill="#728ca4" font-size="14" letter-spacing="0.8" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">Zhisheng Weather</text>
+
+    <!-- Description -->
+    <text x="40" y="138" fill="#b4c8da" font-size="13.5" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">没有广告，不用登录。打开就能看见天空、实况温度、分钟级降水与穿搭建议。</text>
+    <text x="40" y="160" fill="#728ca4" font-size="12.5" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">数据源没给的数字就留空，每一项读数都可以追查来源；澄空与经典两套界面。</text>
+
+    <!-- Capability Chips -->
+    <rect x="40" y="178" width="134" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#cde2f2" stroke-opacity="0.14" stroke-width="1"/><text x="107.0" y="194.8" text-anchor="middle" fill="#b4c8da" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">多数据源实况对照</text><rect x="184" y="178" width="114" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#cde2f2" stroke-opacity="0.14" stroke-width="1"/><text x="241.0" y="194.8" text-anchor="middle" fill="#b4c8da" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">短时分钟降水</text><rect x="308" y="178" width="122" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#cde2f2" stroke-opacity="0.14" stroke-width="1"/><text x="369.0" y="194.8" text-anchor="middle" fill="#b4c8da" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">GLSL 动态天空</text><rect x="40" y="212" width="124" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#cde2f2" stroke-opacity="0.14" stroke-width="1"/><text x="102.0" y="228.8" text-anchor="middle" fill="#b4c8da" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">穿搭与赶海潮汐</text><rect x="174" y="212" width="124" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#cde2f2" stroke-opacity="0.14" stroke-width="1"/><text x="236.0" y="228.8" text-anchor="middle" fill="#b4c8da" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">台风与卫星云图</text><rect x="308" y="212" width="136" height="26" rx="13" fill="#ffffff" fill-opacity="0.055" stroke="#e9b77c" stroke-opacity="0.48" stroke-width="1"/><text x="376.0" y="228.8" text-anchor="middle" fill="#e9b77c" font-size="11.5" font-weight="500" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">iOS Swift 移植中</text>
+
+    <!-- Bottom CTA (clean generous gap!) -->
+    <text x="40" y="264" fill="#8ec9c2" font-size="12.5" font-weight="600" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">查看仓库与下载安装包</text>
+    <text x="172" y="264" fill="#e9b77c" font-size="13.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">→</text>
+    <text x="504" y="264" text-anchor="end" fill="#728ca4" font-size="10.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">Android 8.0+ · 20 Forks · MIT</text>
+
+    <!-- Right Living Instrument Showcase -->
+    <g transform="translate(534, 24)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="210" height="226" rx="22" fill="url(#phoneBg)" stroke="#8ec9c2" stroke-opacity="0.28" stroke-width="1.2"/>
+      <line x1="22" y1="1" x2="188" y2="1" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+
+      <text x="20" y="27" fill="#728ca4" font-size="9.5" letter-spacing="0.8" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">22:00 · 夜色</text>
+      <circle cx="188" cy="23" r="3" fill="#7de3b5" opacity="0.85"/>
+
+      <text x="18" y="88" fill="#eef5fa" font-size="48" font-weight="300" font-family="'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI', -apple-system, 'PingFang SC', sans-serif">19<tspan font-size="22" dy="-19" fill="#728ca4">°</tspan></text>
+      <text x="20" y="109" fill="#b4c8da" font-size="11.5" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">晴 · 体感 17°</text>
+
+      
+        <g transform="translate(150, 68)">
+          <circle cx="0" cy="0" r="22" fill="#e9b77c" opacity="0.16" class="pulse"/>
+          <path d="M 4 -12 A 13 13 0 1 0 12 9 A 10.5 10.5 0 1 1 4 -12 Z" fill="#f7ddb5"/>
+          <circle cx="-18" cy="-12" r="1.1" fill="#ffffff" opacity="0.7"/>
+          <circle cx="17" cy="-10" r="0.9" fill="#8ec9c2" opacity="0.8"/>
+        </g>
+        
+
+      <rect x="14" y="124" width="182" height="66" rx="12" fill="#ffffff" fill-opacity="0.055" stroke="#9fbedb" stroke-opacity="0.15" stroke-width="1"/>
+      <text x="24" y="139" fill="#728ca4" font-size="8.5" letter-spacing="0.8" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">24H FORECAST · 14° → 23°</text>
+      <path d="M 24 176 C 48 174, 62 156, 86 152 C 110 148, 128 158, 152 166 C 166 170, 178 172, 186 170 L 186 184 L 24 184 Z" fill="url(#curveFill)"/>
+      <path d="M 24 176 C 48 174, 62 156, 86 152 C 110 148, 128 158, 152 166 C 166 170, 178 172, 186 170" fill="none" stroke="#e9b77c" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="86" cy="152" r="3.6" fill="#f7ddb5" stroke="#152b4c" stroke-width="1.4" class="beacon"/>
+
+      <!-- Left-aligned footer safely clear of floating iOS card -->
+      <text x="20" y="210" fill="#728ca4" font-size="9.5" letter-spacing="0.5" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">无广告 · 零追踪 · 开源</text>
+    </g>
+
+    <!-- Floating Companion iOS Port Card (zero overlap with text!) -->
+    <g transform="translate(722, 168)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="150" height="96" rx="16" fill="#0a162a" fill-opacity="0.94" stroke="#e9b77c" stroke-opacity="0.38" stroke-width="1.15"/>
+      <line x1="16" y1="0.8" x2="134" y2="0.8" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+      <circle cx="18" cy="21" r="3.2" fill="#e9b77c" class="beacon"/>
+      <text x="28" y="24.5" fill="#e9b77c" font-size="9.5" font-weight="600" letter-spacing="1.0" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">iOS PORT</text>
+      <text x="15" y="47" fill="#eef5fa" font-size="13" font-weight="600" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">原生 Swift 移植中</text>
+      <text x="15" y="65" fill="#728ca4" font-size="10" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">界面与数据口径同源</text>
+      <rect x="15" y="76" width="120" height="5" rx="2.5" fill="#9fbedb" fill-opacity="0.18"/>
+      <rect x="15" y="76" width="82" height="5" rx="2.5" fill="url(#progGrad)" class="shimmer"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="286.5" rx="20" fill="none" stroke="#8ec9c2" stroke-opacity="0.19" stroke-width="1.2"/>
+  <path d="M 22 1.2 L 878 1.2" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1"/>
+</svg>

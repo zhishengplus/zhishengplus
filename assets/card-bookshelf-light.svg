@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 252" width="292" height="252" role="img" aria-label="项目书架 · bookshelf">
+  <defs>
+    <clipPath id="cClip"><rect x="1" y="1" width="290" height="250" rx="18"/></clipPath>
+    <linearGradient id="cBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9f3fa"/>
+      <stop offset="100%" stop-color="#f3f7fb"/>
+    </linearGradient>
+    <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dcecf7"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <radialGradient id="stGlow" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#155b68" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#155b68" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .spinRing { animation: sp 4.6s linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes sp { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  </style>
+
+  <g clip-path="url(#cClip)">
+    <rect width="292" height="252" fill="url(#cBg)"/>
+
+    <g transform="translate(14, 14)">
+      <rect x="0" y="0" width="264" height="96" rx="12" fill="url(#stBg)" stroke="#16425b" stroke-opacity="0.12" stroke-width="1"/>
+      <rect x="0" y="0" width="264" height="96" rx="12" fill="url(#stGlow)"/>
+      
+    <rect x="34" y="75" width="196" height="5" rx="2.5" fill="#be7730" opacity="0.48"/>
+    <rect x="52" y="30" width="22" height="45" rx="3" fill="#3477a1" fill-opacity="0.34" stroke="#3477a1" stroke-width="1.1"/>
+    <line x1="57" y1="38" x2="69" y2="38" stroke="#3477a1" stroke-width="1.2" opacity="0.8"/>
+    <line x1="57" y1="66" x2="69" y2="66" stroke="#3477a1" stroke-width="1" opacity="0.6"/>
+    <rect x="80" y="22" width="28" height="53" rx="3.5" fill="#155b68" fill-opacity="0.30" stroke="#155b68" stroke-width="1.3"/>
+    <circle cx="94" cy="44" r="7" fill="none" stroke="#be7730" stroke-width="1.4" stroke-dasharray="28 16" class="spinRing"/>
+    <circle cx="94" cy="44" r="2.2" fill="#be7730"/>
+    <rect x="114" y="34" width="20" height="41" rx="3" fill="#be7730" fill-opacity="0.28" stroke="#be7730" stroke-width="1.1"/>
+    <line x1="119" y1="44" x2="129" y2="44" stroke="#be7730" stroke-width="1.1"/>
+    <g transform="translate(148, 34) rotate(12 10 40)">
+      <rect x="0" y="0" width="21" height="42" rx="3" fill="#b55f47" fill-opacity="0.28" stroke="#b55f47" stroke-width="1.1"/>
+      <line x1="5" y1="10" x2="16" y2="10" stroke="#b55f47" stroke-width="1.1"/>
+    </g>
+    <rect x="182" y="24" width="52" height="42" rx="6" fill="#ffffff" fill-opacity="0.76" stroke="#16425b" stroke-opacity="0.28" stroke-width="1"/>
+    <line x1="190" y1="35" x2="222" y2="35" stroke="#155b68" stroke-width="2" stroke-linecap="round"/>
+    <line x1="190" y1="45" x2="216" y2="45" stroke="#61788a" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+    <line x1="190" y1="54" x2="225" y2="54" stroke="#61788a" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+    
+    </g>
+
+    <text x="20" y="132" fill="#155b68" font-size="9.5" font-weight="600" letter-spacing="1.2" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">02 · DSH PLUGIN</text>
+    <rect x="208" y="119" width="64" height="18" rx="9" fill="#ffffff" fill-opacity="0.76" stroke="#155b68" stroke-opacity="0.36" stroke-width="0.9"/>
+    <text x="240" y="131.2" text-anchor="middle" fill="#3b4f61" font-size="9" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">v2.2.0</text>
+
+    <g fill="#14202b" aria-label="项目书架"><path d="M746 509Q743 500 734 494Q725 487 708 487Q705 393 698 316Q692 238 672 175Q652 113 610 63Q567 14 492 -24Q416 -62 295 -89L286 -72Q384 -37 446 4Q508 45 543 96Q577 146 592 211Q608 275 611 356Q615 437 616 539ZM514 178Q514 173 503 166Q491 158 474 153Q456 147 436 147H422V612V653L519 612H832V583H514ZM796 612 841 661 935 588Q925 576 899 571V183Q899 180 886 174Q873 167 855 162Q837 157 821 157H805V612ZM667 162Q758 146 818 119Q877 92 909 60Q941 29 952 0Q962 -30 955 -51Q948 -72 928 -79Q908 -87 879 -74Q864 -45 838 -13Q813 18 782 48Q752 79 720 106Q688 132 658 153ZM732 768Q717 739 697 708Q677 676 656 647Q635 618 616 597H596Q599 618 601 648Q603 678 605 710Q607 742 608 768ZM876 838Q876 838 886 831Q896 823 912 810Q928 798 945 783Q962 769 976 756Q973 740 949 740H405L397 769H821ZM37 191Q72 195 131 204Q190 214 261 228Q333 243 404 259L406 247Q356 216 284 177Q212 138 111 91Q104 71 85 66ZM271 723V191H172V723ZM333 788Q333 788 348 776Q363 763 384 746Q405 728 421 712Q417 696 395 696H44L36 724H284Z" transform="translate(20.00,166.00) scale(0.02200,-0.02200)"/><path d="M185 764V809L292 764H786V735H285V-45Q285 -51 273 -60Q262 -70 243 -76Q225 -83 202 -83H185ZM721 764H710L762 823L869 738Q863 731 851 724Q840 718 823 714V-42Q822 -46 809 -54Q795 -62 775 -69Q755 -76 735 -76H721ZM232 525H777V496H232ZM232 282H777V253H232ZM232 35H777V6H232Z" transform="translate(43.50,166.00) scale(0.02200,-0.02200)"/><path d="M683 810Q761 802 811 783Q861 763 888 737Q915 711 922 686Q929 661 921 641Q912 622 893 616Q873 609 846 621Q829 652 800 686Q771 719 738 750Q705 780 674 802ZM868 374V345H62L53 374ZM730 627V598H135L126 627ZM531 831Q530 822 523 815Q517 808 499 806V-48Q499 -53 486 -62Q474 -71 455 -78Q436 -84 417 -84H397V845ZM671 627 712 675 807 601Q802 595 794 592Q787 589 773 587L757 358H661L680 627ZM803 374 857 425 953 346Q947 340 938 336Q929 331 913 330Q910 240 902 176Q895 113 881 73Q868 34 846 16Q825 -1 796 -9Q767 -17 727 -17Q728 5 724 22Q720 40 707 51Q695 62 667 71Q640 81 608 86L609 100Q631 98 658 96Q685 94 710 93Q734 92 744 92Q767 92 776 100Q792 115 801 186Q810 257 814 374Z" transform="translate(67.00,166.00) scale(0.02200,-0.02200)"/><path d="M604 486H859V457H604ZM812 751H802L849 801L946 727Q942 722 932 716Q922 710 908 708V427Q908 424 894 417Q881 409 863 404Q844 398 828 398H812ZM565 751V792L663 751H863V722H658V413Q658 409 647 401Q635 394 617 388Q599 382 579 382H565ZM45 718H433V689H54ZM404 718H395L442 765L530 692Q526 687 516 683Q507 679 492 677Q488 599 480 544Q471 490 458 457Q445 424 424 408Q405 394 378 387Q352 379 320 379Q321 399 317 415Q314 431 304 440Q294 450 274 457Q254 465 229 469L230 484Q246 483 267 481Q287 479 306 478Q326 477 334 477Q355 477 365 486Q379 498 390 557Q400 616 404 718ZM217 844 344 834Q343 824 336 817Q328 810 312 808Q308 754 299 694Q291 634 266 573Q241 512 188 455Q136 398 45 350L32 363Q100 418 137 479Q174 539 191 602Q207 665 212 726Q216 787 217 844ZM36 273H796L855 347Q855 347 866 338Q877 330 894 317Q911 304 929 289Q948 274 963 260Q961 252 954 248Q947 244 936 244H44ZM386 273H510V257Q440 149 317 68Q194 -13 37 -63L30 -49Q108 -10 175 42Q243 93 297 153Q351 212 386 273ZM551 273Q593 217 663 170Q732 124 814 91Q896 57 976 41L974 30Q945 24 924 1Q903 -22 893 -59Q815 -28 748 18Q681 64 628 127Q575 189 538 265ZM446 399 584 386Q583 376 575 368Q567 361 547 358V-58Q547 -62 534 -69Q522 -75 503 -80Q484 -85 465 -85H446Z" transform="translate(90.50,166.00) scale(0.02200,-0.02200)"/></g>
+    <text x="272" y="164" text-anchor="end" fill="#61788a" font-size="9.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">bookshelf</text>
+
+    <text x="20" y="191" fill="#3b4f61" font-size="11.5" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">把工作区装帧成书，把会话收进章节。</text>
+    <text x="20" y="210" fill="#61788a" font-size="11" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">封面认项目，转圈看进度，一键回原版。</text>
+
+    <line x1="20" y1="224" x2="272" y2="224" stroke="#16425b" stroke-opacity="0.12" stroke-width="1"/>
+    <text x="20" y="240" fill="#61788a" font-size="9.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">TypeScript · CSS · MIT</text>
+    <text x="272" y="240" text-anchor="end" fill="#155b68" font-size="12" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">→</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="290.5" height="250.5" rx="18" fill="none" stroke="#16425b" stroke-opacity="0.14" stroke-width="1.15"/>
+  <line x1="20" y1="1.1" x2="272" y2="1.1" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1"/>
+</svg>
