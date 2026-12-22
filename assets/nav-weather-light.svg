@@ -11,6 +11,6 @@
     <polygon points="9,1.8 11.2,6.4 16.2,7.1 12.6,10.6 13.5,15.6 9,13.2 4.5,15.6 5.4,10.6 1.8,7.1 6.8,6.4"/>
   </g>
   <text x="40" y="21.5" fill="#14202b" font-size="12" font-weight="600" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">枳生天气仓库</text>
-  <text x="40" y="36" fill="#61788a" font-size="9.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">★ 359 · Kotlin / Swift</text>
+  <text x="40" y="36" fill="#61788a" font-size="9.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">★ 366 · Kotlin / Swift</text>
   <text x="198" y="27" text-anchor="end" fill="#be7730" font-size="12" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace" opacity="0.82">↗</text>
 </svg>
