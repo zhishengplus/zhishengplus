@@ -2,7 +2,7 @@ name: Update Profile Observatory
 
 on:
   schedule:
-    - cron: "15 0 * * *"
+    - cron: "37 1,13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,17 +15,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Regenerate Observatory SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/generate_profile.py
-
       - name: Commit updated assets if changed
         run: |
           if [ -n "$(git status --porcelain assets/)" ]; then
