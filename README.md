@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://github.com/zhishengplus/ZhishengWeather"><img align="top" src="./assets/orbit.svg" width="100%" alt="枳生 ZhiSheng · 独立开发者 · 看天气，也看见天空。打开枳生天气仓库，查看无广告、免登录的 Android 天气应用。"></a>
-  <a href="https://github.com/zhishengplus/dsh-project-bookshelf"><img align="top" src="./assets/logbook.svg" width="100%" alt="项目书架 · 把 DSH 工作区排成书架，每次会话都是一章。"></a>
-  <a href="https://github.com/zhishengplus/yeyi-translator"><img align="top" src="./assets/flight.svg" width="100%" alt="雅译 · 在 Chrome 中用自己的密钥对照阅读原文与译文。"></a>
-  <a href="https://github.com/zhishengplus/ZhishengTag"><img align="top" src="./assets/audio.svg" width="100%" alt="枳生桌签 · 把 Windows 上的会议录音整理成待办，点击即可回听原话。"></a>
-  <a href="https://github.com/zhishengplus?tab=repositories"><img align="top" src="./assets/signal.svg" width="100%" alt="公开原创仓库的星标数、近一年贡献与活跃天数，橙线展示最近 20 周的贡献。浏览全部仓库。"></a>
+  <a href="https://github.com/zhishengplus/ZhishengWeather"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/orbit.svg#still"><img align="top" src="./assets/orbit.svg" width="100%" alt="枳生 ZhiSheng · 独立开发者 · 看天气，也看见天空。打开枳生天气仓库，查看无广告、免登录的 Android 天气应用。"></picture></a>
+  <a href="https://github.com/zhishengplus/dsh-project-bookshelf"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/logbook.svg?v=descent#still"><img align="top" src="./assets/logbook.svg?v=descent" width="100%" alt="项目书架 · 把 DSH 工作区排成书架，每次会话都是一章。"></picture></a>
+  <a href="https://github.com/zhishengplus/yeyi-translator"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/flight.svg?v=descent#still"><img align="top" src="./assets/flight.svg?v=descent" width="100%" alt="雅译 · 在 Chrome 中用自己的密钥对照阅读原文与译文。"></picture></a>
+  <a href="https://github.com/zhishengplus/ZhishengTag"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/audio.svg?v=descent#still"><img align="top" src="./assets/audio.svg?v=descent" width="100%" alt="枳生桌签 · 把 Windows 上的会议录音整理成待办，点击即可回听原话。"></picture></a>
+  <a href="https://github.com/zhishengplus?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/signal.svg#still"><img align="top" src="./assets/signal.svg" width="100%" alt="公开原创仓库的星标数、近一年贡献与活跃天数，橙线展示最近 20 周的贡献。浏览全部仓库。"></picture></a>
 </p>
 
 <p align="center">
@@ -18,6 +18,8 @@
 
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/ground-dark.svg#still">
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ground-light.svg#still">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/ground-dark.svg">
     <img src="./assets/ground-light.svg" width="100%" alt="愿你打开手机时，看见的是一片干净的天空。">
   </picture>

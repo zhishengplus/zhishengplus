@@ -18,6 +18,7 @@ from functools import cache
 from pathlib import Path
 
 import cinematics
+import descent
 
 USER = "zhishengplus"
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +134,7 @@ def linear(name, colors, x2="0%", y2="100%"):
 
 
 def svg(label, w, h, body, *, defs="", css=""):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
+    return f"""<svg id="still" xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">
 <title>{esc(label)}</title>
 <defs>{defs}</defs>
 <style>
@@ -142,6 +143,8 @@ def svg(label, w, h, body, *, defs="", css=""):
 .small {{display:none}}
 @media (max-width:560px) {{.wide {{display:none}} .small {{display:inline}}}}
 {css}
+#still:target * {{animation:none!important}}
+#still:target .trail {{opacity:0}}
 @media (prefers-reduced-motion:reduce) {{* {{animation:none!important}} .trail {{opacity:0}}}}
 </style>
 {body}
@@ -281,28 +284,20 @@ PROJECTS = {
 
 def strip(key):
     number, system, name, line1, short = PROJECTS[key]
-    defs = """<linearGradient id="fade"><stop stop-color="#010308"/>
-<stop offset=".29" stop-color="#010308" stop-opacity=".91"/>
-<stop offset=".57" stop-color="#04070d" stop-opacity="0"/></linearGradient>"""
-    lights, effect, animation = cinematics.panel(key)
-    defs += lights
-    if key == "logbook":
-        effect += flare(805,43,10,"#ffd480",1) + flare(628,89,6,"#fff")
-    elif key == "flight":
-        effect += flare(651,88,10,"#fff2cd",1.7)
-    body = f"""{picture(key,0,0,960,214)}{effect}
-<rect width="960" height="214" fill="url(#fade)"/>
-<path d="M0 .5H960" stroke="#627084" opacity=".50"/>
-{rail(214,42,number,system)}
+    defs, scene, animation = descent.build(key, uri)
+    body = f"""{scene}
+<rect width="960" height="288" fill="url(#type-veil)"/>
+{rail(288,78,number,system)}
 <g class="wide">
-{title(name,65,121,56,WHITE,1)}
-{arrow(87+len(name)*57,85)}
-{text(line1,68,173,21.5,FOG)}</g>
+{title(name,65,156,56,WHITE,1)}
+{arrow(87+len(name)*57,120)}
+{text(line1,68,209,21.5,FOG)}</g>
 <g class="small">
-{title(name,64,129,69,WHITE,1)}
-{arrow(90+len(name)*70,85,1.25)}
-{text(short,68,190,32,WHITE)}</g>"""
-    return svg(f"{name} · {line1}",960,214,body,defs=defs,css=MOTION+animation)
+{title(name,64,166,69,WHITE,1)}
+{arrow(90+len(name)*70,122,1.25)}
+{text(short,68,227,32,WHITE)}</g>"""
+    return svg(f"{name} · {line1}",960,288,body,defs=defs,css=MOTION+animation)
+
 
 def terrain(values):
     """The highlighted profile follows actual 7-day totals. Contours behind it are decorative."""
