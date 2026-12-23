@@ -1,82 +1,47 @@
 <p align="center">
-  <a href="https://zhishengweather.site/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-      <img alt="枳生 ZhiSheng — 看天气，也看见天空" src="./assets/hero-light.svg" width="100%">
-    </picture>
-  </a>
+  <a href="https://github.com/zhishengplus/ZhishengWeather"><img align="top" src="./assets/orbit.svg" width="100%" alt="枳生 ZhiSheng · 独立开发者 · 看天气，也看见天空。打开枳生天气仓库，查看无广告、免登录的 Android 天气应用。"></a>
+  <a href="https://github.com/zhishengplus/dsh-project-bookshelf"><img align="top" src="./assets/logbook.svg" width="100%" alt="项目书架 · 把 DSH 工作区排成书架，每次会话都是一章。"></a>
+  <a href="https://github.com/zhishengplus/yeyi-translator"><img align="top" src="./assets/flight.svg" width="100%" alt="雅译 · 在 Chrome 中用自己的密钥对照阅读原文与译文。"></a>
+  <a href="https://github.com/zhishengplus/ZhishengTag"><img align="top" src="./assets/audio.svg" width="100%" alt="枳生桌签 · 把 Windows 上的会议录音整理成待办，点击即可回听原话。"></a>
+  <a href="https://github.com/zhishengplus?tab=repositories"><img align="top" src="./assets/signal.svg" width="100%" alt="公开原创仓库的星标数、近一年贡献与活跃天数，橙线展示最近 20 周的贡献。浏览全部仓库。"></a>
 </p>
 
 <p align="center">
-  <a href="https://zhishengweather.site/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-site-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-site-light.svg"><img alt="官网下载 zhishengweather.site" src="./assets/nav-site-light.svg" width="205"></picture></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-weather-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-weather-light.svg"><img alt="枳生天气 GitHub 仓库" src="./assets/nav-weather-light.svg" width="205"></picture></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-release-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-release-light.svg"><img alt="最新发行版" src="./assets/nav-release-light.svg" width="205"></picture></a>
-  <a href="https://github.com/zhishengplus/ZhishengWeather/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-issue-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-issue-light.svg"><img alt="提 Issue 交流" src="./assets/nav-issue-light.svg" width="205"></picture></a>
+  <b><a href="https://github.com/zhishengplus/ZhishengWeather/releases/latest">下载枳生天气</a></b> &nbsp; / &nbsp;
+  <a href="https://zhishengweather.site/">官网</a> &nbsp; / &nbsp;
+  <a href="https://github.com/zhishengplus/ZhishengWeather/issues">反馈问题</a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/zhishengplus/ZhishengWeather">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/flagship-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/flagship-light.svg">
-      <img alt="枳生天气 ZhishengWeather — 免费开源、无广告、无登录的天气 App" src="./assets/flagship-light.svg" width="100%">
-    </picture>
-  </a>
-</p>
+<details>
+<summary><b>返回地面</b>　·　打开枳生的观测站</summary>
+<br>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/div-works-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/div-works-light.svg">
-    <img alt="02 · STUDIO WORKS · 独立作品陈列" src="./assets/div-works-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ground-dark.svg">
+    <img src="./assets/ground-light.svg" width="100%" alt="愿你打开手机时，看见的是一片干净的天空。">
   </picture>
 </p>
 
+我是**枳生**，独立开发者。我用 Kotlin 和 Compose 写了 [枳生天气](https://github.com/zhishengplus/ZhishengWeather)，也在用 Swift 做 iOS 版。
+
+在枳生天气里，点开读数就能查到数据来源。遇到缺测，我会把那一段留空。
+
 <p align="center">
-  <a href="https://github.com/zhishengplus/dsh-project-bookshelf"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-bookshelf-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/card-bookshelf-light.svg"><img alt="项目书架 dsh-project-bookshelf" src="./assets/card-bookshelf-light.svg" width="276"></picture></a>
-  <a href="https://github.com/zhishengplus/yeyi-translator"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-yeyi-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/card-yeyi-light.svg"><img alt="雅译 yeyi-translator" src="./assets/card-yeyi-light.svg" width="276"></picture></a>
-  <a href="https://github.com/zhishengplus/ZhishengTag"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-tag-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/card-tag-light.svg"><img alt="枳生桌签 ZhishengTag" src="./assets/card-tag-light.svg" width="276"></picture></a>
+  <img src="./assets/weather.webp" width="100%" alt="枳生天气实机画面 · 城市切换、逐时详情、首页、15 日预报和雨天首页">
 </p>
+
+我还做了三件桌面工具。
+
+- [项目书架](https://github.com/zhishengplus/dsh-project-bookshelf) 把 DSH 里的会话收进章节，下次打开就能接着上回做。
+- [雅译](https://github.com/zhishengplus/yeyi-translator) 让原文和译文一起留在网页上，用自己的密钥就能选模型。
+- [枳生桌签](https://github.com/zhishengplus/ZhishengTag) 把会议录音整理成待办，点一下就能回听当时的原话。
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/div-telemetry-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/div-telemetry-light.svg">
-    <img alt="03 · OBSERVATORY TELEMETRY · 观星台数据与技术光谱" src="./assets/div-telemetry-light.svg" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg">
+    <img src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg" width="100%" alt="枳生的 GitHub 贡献日历动画">
   </picture>
 </p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg">
-    <img alt="观星台数据、活跃气压曲线与技术光谱" src="./assets/telemetry-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/div-orbit-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/div-orbit-light.svg">
-    <img alt="04 · CONTRIBUTION ORBIT · 星轨贡献足迹" src="./assets/div-orbit-light.svg" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake-dark.svg?v=observatory">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg?v=observatory">
-    <img alt="贡献星轨 · Contribution Orbit" src="https://raw.githubusercontent.com/zhishengplus/zhishengplus/output/github-contribution-grid-snake.svg?v=observatory" width="100%">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://zhishengweather.site/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg">
-      <img alt="愿你打开手机时，看见的是一片干净的天空。" src="./assets/footer-light.svg" width="100%">
-    </picture>
-  </a>
-</p>
+</details>
