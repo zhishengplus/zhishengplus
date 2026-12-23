@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288" role="img" aria-label="枳生天气 ZhishengWeather — ★ 367">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 288" width="900" height="288" role="img" aria-label="枳生天气 ZhishengWeather — ★ 369">
   <defs>
     <clipPath id="flClip"><rect x="1" y="1" width="898" height="286" rx="20"/></clipPath>
     <linearGradient id="flBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -55,7 +55,7 @@
     <text x="40" y="40" fill="#8ec9c2" font-size="10.5" font-weight="600" letter-spacing="1.8" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">01 / FLAGSHIP WORK  ·  OPEN SOURCE · MIT</text>
     <g transform="translate(362, 23)">
       <rect x="0" y="0" width="142" height="24" rx="12" fill="#ffffff" fill-opacity="0.055" stroke="#e9b77c" stroke-opacity="0.42" stroke-width="1"/>
-      <text x="71" y="15.5" text-anchor="middle" fill="#eef5fa" font-size="11" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace"><tspan fill="#e9b77c">★ 367</tspan> · v0.1.7.3</text>
+      <text x="71" y="15.5" text-anchor="middle" fill="#eef5fa" font-size="11" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace"><tspan fill="#e9b77c">★ 369</tspan> · v0.1.7.3</text>
     </g>
 
     <!-- Editorial Title -->
@@ -72,7 +72,7 @@
     <!-- Bottom CTA (clean generous gap!) -->
     <text x="40" y="264" fill="#8ec9c2" font-size="12.5" font-weight="600" font-family="'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif">查看仓库与下载安装包</text>
     <text x="172" y="264" fill="#e9b77c" font-size="13.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">→</text>
-    <text x="504" y="264" text-anchor="end" fill="#728ca4" font-size="10.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">Android 8.0+ · 20 Forks · MIT</text>
+    <text x="504" y="264" text-anchor="end" fill="#728ca4" font-size="10.5" font-family="'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, ui-monospace, monospace">Android 8.0+ · 21 Forks · MIT</text>
 
     <!-- Right Living Instrument Showcase -->
     <g transform="translate(534, 24)" filter="url(#cardShadow)">
