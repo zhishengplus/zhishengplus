@@ -17,6 +17,8 @@ import xml.etree.ElementTree as ET
 from functools import cache
 from pathlib import Path
 
+import cinematics
+
 USER = "zhishengplus"
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
@@ -192,9 +194,9 @@ def reticle():
                     for i in range(72))
     return f"""<g transform="translate(330 600) rotate(-13) scale(1 .43)" fill="none">
 <circle r="177" stroke="#d7f5ff" opacity=".54" stroke-width="1.8"/>
-<circle r="110" stroke="#fff" stroke-width="1.5" opacity=".62"/>
+<circle r="110" stroke="#fff" stroke-width="1.5" opacity=".36"/>
 <g class="spin">
-<g stroke="#fff" stroke-width="2" opacity=".9">{ticks}</g>
+<g stroke="#fff" stroke-width="2" opacity=".72">{ticks}</g>
 <circle r="149" stroke="{ORANGE}" stroke-width="4" stroke-dasharray="41 193"/>
 <circle cx="177" r="6" fill="{ORANGE}"/></g>
 <circle class="pulse" r="220" stroke="#fff" stroke-width="3" opacity=".4"/></g>
@@ -225,7 +227,7 @@ def hero(m):
 <path d="M-18-4v8m5-8v8m26-8v8m5-8v8M-23 0H23" fill="none" stroke="#ccedff" stroke-width=".6"/>
 <path d="M-5-5H5V5H-5Z" fill="#ede1b5"/><path d="M-5-5H5V-2H-5Z" fill="#ff7528"/>
 <circle cx="0" cy="-5" r="2.5" fill="white"/>{flare(1,-5,7,"#ffe5b3",.5)}</g></g>
-{flare(615,118,5,"#ffda9d",.5)}"""
+"""
     logo = f"""<g class="identity">
 <g transform="translate(71 51) skewX(-26)" fill="{ORANGE}">
 <path d="M0 0h8v18H0zM13 0h8v18h-8zM26 0h8v18h-8z"/></g>
@@ -256,13 +258,18 @@ def hero(m):
 {text("开源天气应用，免登录，无广告。",68,203,34,WHITE)}
 {text(stats,896,128,35,WHITE,family="mono",anchor="end",weight=600)}</g>
 </g>"""
-    body = f"""{picture("orbit",0,0,960,960)}
-{sky}{logo}{reticle()}
+    astronaut = cinematics.spacewalk(picture("eva",-206,-154.5,412,309))
+    cyclone = cinematics.storm(picture("eyewall",-154,-154,308,308),
+                               picture("rainbands",-304,-304,608,608))
+    sun = cinematics.sunlight()
+    defs += astronaut[0] + cyclone[0] + sun[0]
+    body = f"""{picture("earth",0,0,960,960)}
+{sky}{sun[1]}{astronaut[1]}{cyclone[1]}{logo}{reticle()}
 <rect width="960" height="960" fill="url(#shade)"/>
 <path d="M36 718v-26l213-72" fill="none" stroke="#fff" opacity=".55"/>
 {app}"""
     return svg("枳生 ZhiSheng · 独立开发者 · 枳生天气",960,960,body,defs=defs,
-               css=MOTION+"@media(max-width:560px){.identity{transform:translate(-12px,-7px) scale(1.12)}}")
+               css=MOTION+astronaut[2]+cyclone[2]+sun[2]+"@media(max-width:560px){.identity{transform:translate(-12px,-7px) scale(1.12)}}")
 
 
 PROJECTS = {
@@ -277,12 +284,12 @@ def strip(key):
     defs = """<linearGradient id="fade"><stop stop-color="#010308"/>
 <stop offset=".29" stop-color="#010308" stop-opacity=".91"/>
 <stop offset=".57" stop-color="#04070d" stop-opacity="0"/></linearGradient>"""
+    lights, effect, animation = cinematics.panel(key)
+    defs += lights
     if key == "logbook":
-        effect = flare(825,44,8,"#ffd480",1) + flare(543,44,3,"#fff")
+        effect += flare(805,43,10,"#ffd480",1) + flare(628,89,6,"#fff")
     elif key == "flight":
-        effect = flare(657,94,8,"#fff2cd",1.7)
-    else:
-        effect = f'<g transform="translate(850 14)"><circle class="glint" r="3" fill="{ORANGE}"/></g>'
+        effect += flare(651,88,10,"#fff2cd",1.7)
     body = f"""{picture(key,0,0,960,214)}{effect}
 <rect width="960" height="214" fill="url(#fade)"/>
 <path d="M0 .5H960" stroke="#627084" opacity=".50"/>
@@ -295,7 +302,7 @@ def strip(key):
 {title(name,64,129,69,WHITE,1)}
 {arrow(90+len(name)*70,85,1.25)}
 {text(short,68,190,32,WHITE)}</g>"""
-    return svg(f"{name} · {line1}",960,214,body,defs=defs,css=MOTION)
+    return svg(f"{name} · {line1}",960,214,body,defs=defs,css=MOTION+animation)
 
 def terrain(values):
     """The highlighted profile follows actual 7-day totals. Contours behind it are decorative."""
@@ -317,7 +324,10 @@ def terrain(values):
         if row == 18:
             contours.append(f'<path d="{d}V321H0Z" fill="url(#under)" stroke="none"/>')
             contours.append(f'<path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="2.8"/>')
-            contours.append(f'<path class="sweep" d="{d}" fill="none" stroke="#ffe2a1" stroke-width="3"/>')
+            contours.append(f'<path d="{d}" fill="none" stroke="#fff1a9" stroke-width="3.5" '
+                            'pathLength="100" stroke-dasharray="4 100" class="trace"/>')
+            contours.append(f'<g class="sample" style="offset-path:path(\'{d}\')">'
+                            '<circle r="14" fill="url(#probe)"/><circle r="3" fill="#fff"/></g>')
         else:
             contours.append(f'<path d="{d}" fill="none" stroke="{ICE}" stroke-opacity="{.12+.02*row:.2f}"/>')
     return "".join(contours)
@@ -350,7 +360,18 @@ def record(m):
 <g class="small">
 {text(number,x,140,size*1.3,WHITE,weight=650,track=-1)}
 {text(label,x,192,32,WHITE)}</g>"""
-    return svg(f"开源足迹 · 近一年贡献 {m['contributions']} 次，活跃 {m['active']} 天。",960,324,body,defs=defs,css=MOTION)
+    defs += """<radialGradient id="probe"><stop stop-color="#ffd79a"/>
+<stop offset="1" stop-color="#ff5620" stop-opacity="0"/></radialGradient>"""
+    animation = """
+.sample{display:none}
+@supports (offset-distance:10%){.sample{display:inline;animation:track 9s ease-in-out infinite}}
+.trace{animation:readout 9s ease-in-out infinite}
+@keyframes track{0%{offset-distance:0%;opacity:0}6%,94%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes readout{from{stroke-dashoffset:4}to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){.sample,.trace{display:none}}
+"""
+    return svg(f"开源足迹 · 近一年贡献 {m['contributions']} 次，活跃 {m['active']} 天。",
+               960,324,body,defs=defs,css=animation)
 
 
 def station(name):
@@ -363,7 +384,8 @@ def station(name):
     if name == "night":
         body += "".join(flare(x,y,r,"#ffeacc",i*.8) for i,(x,y,r) in enumerate([
             (357,59,4),(414,149,3),(503,76,5),(653,68,4),(584,33,3),(722,32,3)]))
-    return svg("愿你打开手机时，看见的是一片干净的天空。",960,400,body,css=MOTION)
+    defs, effects, animation = cinematics.station(name == "night")
+    return svg("愿你打开手机时，看见的是一片干净的天空。",960,400,body+effects,defs=defs,css=MOTION+animation)
 
 
 def build(m):
