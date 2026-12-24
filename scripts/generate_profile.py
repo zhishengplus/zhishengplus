@@ -19,6 +19,7 @@ from pathlib import Path
 
 import cinematics
 import descent
+import ground
 
 USER = "zhishengplus"
 ROOT = Path(__file__).resolve().parents[1]
@@ -369,24 +370,114 @@ def record(m):
                960,324,body,defs=defs,css=animation)
 
 
-def station(name):
-    # A quiet second ending, inside the native GitHub disclosure.
-    color = WHITE if name == "night" else "#092644"
-    body = f"""{picture(name,0,0,960,400)}
-{text("GROUND STATION",53,94,19,color,family="mono",weight=600,track=4)}
-{title("愿你打开手机时，",50,163,35,color,0,face_name="medium")}
-{title("看见的是一片干净的天空。",50,220,35,color,0,face_name="medium")}"""
-    if name == "night":
-        body += "".join(flare(x,y,r,"#ffeacc",i*.8) for i,(x,y,r) in enumerate([
-            (357,59,4),(414,149,3),(503,76,5),(653,68,4),(584,33,3),(722,32,3)]))
-    defs, effects, animation = cinematics.station(name == "night")
-    return svg("愿你打开手机时，看见的是一片干净的天空。",960,400,body+effects,defs=defs,css=MOTION+animation)
+def ground_title(words, x, y, size, *, color=WHITE, bold=False, small=None):
+    def render(px):
+        return title(words,x,y,px,color,face_name="bold" if bold else "medium")
+    if not small:
+        return render(size)
+    return f'<g class="wide">{render(size)}</g><g class="small">{render(small)}</g>'
+
+
+def arrival():
+    defs, scene, motion = ground.cabin(uri("arrival"))
+    notes = [("02", "翻开章节，接着上次聊。"),
+             ("03", "译文旁边，保留原句。"),
+             ("04", "点开待办，回听原话。")]
+    body = f"""{scene}
+<path d="M36 0V78h18" stroke="#8091a6" stroke-width="1.3" fill="none"/>
+<circle cx="36" cy="78" r="5" fill="{ORANGE}"/>
+<circle cx="36" cy="78" r="19" stroke="{ORANGE}" stroke-width="2.2" fill="none" class="ping"/>
+{text("GROUND STATION",70,86,23,ORANGE,family="mono",track=4,weight=700)}
+<g transform="translate(65 0) skewX(-7)">
+{title("返回地面",20,200,96,WHITE,1)}
+<path d="M417 181h19v19h-19Z" fill="{ORANGE}"/></g>
+{ground_title("我是枳生，独立开发者。",68,265,28,small=35)}
+<g fill="{ORANGE}"><path d="M68 727l11-21h9l-11 21zm15 0 11-21h9l-11 21zm15 0 11-21h9l-11 21z"/></g>
+{text("WORKBENCH",134,725,22,FOG,family="mono",weight=650,track=3)}
+{ground_title("留一条回去的路",65,808,48,bold=True,small=53)}
+"""
+    for i, (num, line) in enumerate(notes):
+        y = 881 + 65*i
+        body += text(num,68,y,24,ORANGE,family="mono",weight=700,track=1)
+        body += ground_title(line,119,y,25,color="#e9f3ff",small=31)
+    body += '<path d="M36 723V1152" stroke="#44546b"/><circle cx="36" cy="717" r="4" fill="#ff692c"/>'
+    motion += """
+.ping{transform-origin:36px 78px;animation:ping 4.4s ease-out infinite;opacity:.5}
+@keyframes ping{0%{transform:scale(.2);opacity:1}55%,100%{transform:scale(1.6);opacity:0}}
+"""
+    return svg("返回地面 · 我是枳生，独立开发者。桌上的项目书架能接上之前的会话，雅译让你对照原句，枳生桌签能从待办跳回录音。",
+               960,1152,body,defs=defs,css=motion)
+
+
+def homeward():
+    screenshots = "data:image/webp;base64," + base64.b64encode((ASSETS / "weather.webp").read_bytes()).decode()
+    defs, scene, motion = ground.street(uri("homeward"),screenshots)
+    body = f"""{scene}
+<path d="M36 0V38h18" stroke="#526073" fill="none"/>
+<path d="M32 34h8v8h-8z" fill="{ORANGE}"/>
+{text("01",68,47,23,ORANGE,family="mono",weight=700,track=2)}
+{text("ZHISHENG WEATHER",128,47,22,FOG,family="mono",weight=600,track=3)}
+{ground_title("雨还要下多久？",64,133,61,bold=True,small=68)}
+{ground_title("点开读数，就能查到来源。缺测的时段，我会留空。",68,191,24,color="#e3edf7",small=32)}
+<g class="wide">
+{text("Android  /  Kotlin + Compose",70,772,20,FOG,family="mono")}
+{text("iOS  /  Swift · 开发中",514,772,20,FOG,family="mono")}</g>
+<g class="small">{text("Kotlin + Compose    /    iOS · Swift 开发中",68,773,30,FOG)}</g>"""
+    return svg("枳生天气实机画面 · 雨还要下多久？点开读数可以查看来源，缺测的时段留空。Android 版使用 Kotlin 和 Compose，iOS 版正用 Swift 开发。",
+               960,800,body,defs=defs,css=motion)
+
+
+def actions():
+    # Adjacent 50 / 25 / 25 percent links share a single 960-unit horizontal axis.
+    items = [
+        ("download",480,"下载枳生天气",'<path d="M22 4V31M11 20L22 31L33 20M4 31V41H40V31"/>'),
+        ("site",240,"官网",'<circle cx="22" cy="22" r="18"/><ellipse cx="22" cy="22" rx="8" ry="18"/><path d="M4 22H40"/>'),
+        ("issues",240,"反馈",'<path d="M4 6H40V32H24L14 41V32H4ZM13 16H31M13 23H24"/>')]
+    for key,width,label,icon in items:
+        primary = key == "download"
+        ink = "#100c0a" if primary else WHITE
+        left = 91 if primary else 46
+        backdrop = ORANGE if primary else "#0c1725"
+        content = f"""<rect width="{width}" height="128" fill="#010308"/>
+<rect x="5" y="12" width="{width-10}" height="96" rx="13" fill="{backdrop}"/>
+<g transform="translate({left} 37)" stroke="{ink if primary else ICE}" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">{icon}</g>
+{title(label,left+62,73,38,ink,1)}"""
+        yield key, svg(label,width,128,content)
+
+
+def daybreak():
+    defs, effects, animation = cinematics.station(False)
+    defs += """<radialGradient id="solar-dawn">
+<stop stop-color="#fff"/><stop offset=".21" stop-color="#fff4ad" stop-opacity=".86"/>
+<stop offset="1" stop-color="#ffbc36" stop-opacity="0"/></radialGradient>
+<linearGradient id="blue-hour" x2="0" y2="1">
+<stop stop-color="#06101c"/><stop offset=".33" stop-color="#06101c" stop-opacity="0"/>
+<stop offset=".65" stop-color="#06101c" stop-opacity="0"/><stop offset="1" stop-color="#010308" stop-opacity=".78"/></linearGradient>"""
+    body = f"""<rect width="960" height="400" fill="#06101c"/>
+<g class="morning">{picture("firstlight",0,0,960,400)}{effects}
+<g transform="translate(607 220)"><g class="afterglow" fill="url(#solar-dawn)">
+<circle r="61" opacity=".63"/><ellipse rx="158" ry="3"/><ellipse rx="62" ry="9"/>
+</g></g></g>
+<rect width="960" height="400" fill="url(#blue-hour)"/>
+{title("看天气，也看见天空。",62,194,46,"#0d1a2a",1)}
+{text("ZHISHENG",65,341,23,WHITE,family="mono",weight=700,track=4)}
+<path d="M237 333H282" stroke="{ORANGE}" stroke-width="2"/>
+{text("BACK TO ORBIT",308,341,22,WHITE,family="mono",track=3,weight=600)}
+<path d="M545 346v-25m-10 10 10-10 10 10" stroke="{WHITE}" stroke-width="2.5" fill="none"/>"""
+    animation += """
+.afterglow{animation:clear 10s ease-in-out infinite}
+@keyframes clear{0%,100%{opacity:.13;transform:scale(.65)}52%{opacity:.88;transform:scale(1.18)}}
+.morning{animation:daybreak 20s ease-in-out infinite;transform-origin:685px 230px}
+@keyframes daybreak{0%,100%{transform:scale(1.012)}50%{transform:scale(1.08)}}
+"""
+    return svg("天亮了。看天气，也看见天空。返回页首。",960,400,body,defs=defs,css=animation)
 
 
 def build(m):
-    assets = {"orbit": hero(m), "signal": record(m), "ground-light": station("dawn"),
-              "ground-dark": station("night")}
+    assets = {"orbit": hero(m), "signal": record(m), "arrival": arrival(),
+              "homeward": homeward(), "daybreak": daybreak()}
     assets.update({key: strip(key) for key in PROJECTS})
+    assets.update(actions())
     for key, data in assets.items():
         ET.fromstring(data)
         yield key + ".svg", data

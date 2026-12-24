@@ -1,0 +1,18 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="240" height="128" viewBox="0 0 240 128" role="img" aria-label="官网">
+<title>官网</title>
+<defs></defs>
+<style>
+.sans {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.mono {font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.small {display:none}
+@media (max-width:560px) {.wide {display:none} .small {display:inline}}
+
+#still:target * {animation:none!important}
+#still:target .trail {opacity:0}
+@media (prefers-reduced-motion:reduce) {* {animation:none!important} .trail {opacity:0}}
+</style>
+<rect width="240" height="128" fill="#010308"/>
+<rect x="5" y="12" width="230" height="96" rx="13" fill="#0c1725"/>
+<g transform="translate(46 37)" stroke="#90dbff" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="22" r="18"/><ellipse cx="22" cy="22" rx="8" ry="18"/><path d="M4 22H40"/></g>
+<g fill="#f6f9ff" aria-label="官网"><path transform="translate(108.00 73) scale(0.038000 -0.038000)" d="M184 596H313V-89H184ZM249 596H810V310H249V418H684V489H249ZM257 250H847V-85H716V140H257ZM264 60H750V-50H264ZM58 771H940V573H805V653H186V573H58ZM425 830 553 859Q567 833 580.0 801.5Q593 770 597 747L462 715Q458 738 447.5 771.0Q437 804 425 830Z"/><path transform="translate(147.00 73) scale(0.038000 -0.038000)" d="M375 637 487 625Q464 434 413.0 280.0Q362 126 272 26Q263 35 245.0 47.5Q227 60 208.0 73.0Q189 86 176 93Q236 151 275.5 234.0Q315 317 339.0 419.5Q363 522 375 637ZM648 636 760 624Q736 429 684.0 273.5Q632 118 538 17Q528 26 510.0 39.0Q492 52 473.0 64.5Q454 77 440 84Q503 142 544.5 226.0Q586 310 611.0 413.5Q636 517 648 636ZM187 493 258 569Q294 531 332.0 487.5Q370 444 406.5 401.0Q443 358 474.0 318.5Q505 279 526 247L451 158Q430 191 400.0 232.5Q370 274 334.0 319.5Q298 365 260.5 409.5Q223 454 187 493ZM468 494 543 564Q583 524 622.0 479.0Q661 434 695.5 387.0Q730 340 758.0 296.0Q786 252 804 215L721 134Q705 172 677.5 217.5Q650 263 616.0 311.5Q582 360 544.5 406.5Q507 453 468 494ZM75 796H879V677H202V-89H75ZM800 796H927V60Q927 8 913.5 -21.0Q900 -50 866 -66Q833 -81 783.0 -85.0Q733 -89 661 -89Q658 -71 650.0 -47.5Q642 -24 632.5 -1.0Q623 22 613 39Q645 37 677.5 36.0Q710 35 735.5 35.0Q761 35 772 35Q787 36 793.5 42.0Q800 48 800 62Z"/></g>
+</svg>
