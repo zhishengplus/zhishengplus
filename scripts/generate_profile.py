@@ -379,7 +379,7 @@ def ground_title(words, x, y, size, *, color=WHITE, bold=False, small=None):
 
 
 def arrival():
-    defs, scene, motion = ground.cabin(uri("arrival"))
+    defs, scene, motion = ground.cabin(uri)
     notes = [("02", "翻到昨天那章，接着聊。"),
              ("03", "选中一句，点「译」就行。"),
              ("04", "周几交来着？点开回听。")]
@@ -405,7 +405,7 @@ def arrival():
 .ping{transform-origin:36px 78px;animation:ping 4.4s ease-out infinite;opacity:.5}
 @keyframes ping{0%{transform:scale(.2);opacity:1}55%,100%{transform:scale(1.6);opacity:0}}
 """
-    return svg("返回地面 · 我的工作台。点开书架上的章节接着聊，选中一句让雅译翻译，点桌签上的待办回听原话。",
+    return svg("返回地面 · 云从山谷里漫上来，一架纸飞机飞过窗台，落在我工作台的书上。",
                960,1152,body,defs=defs,css=motion)
 
 

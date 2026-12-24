@@ -3,23 +3,31 @@
 from random import Random
 
 import crossing
+import glider
 
 
-# The window, lab and ridge share a single coordinate system in the 1122 x 1402 plate.
-# The foreground moves up and left, always overlapping the original window sill.
+# Two registered plates share the same lens. Only the foreground contains a window.
 GLASS = """<clipPath id="cabin-edge">
-<path d="M-10 720L640 740L945 748L943 694Q920 683 912 672
-Q928 605 1014 572L1040 471Q1050 427 1096 392V-10H1135V1410H-10Z"/></clipPath>
-<radialGradient id="lamp-edge"><stop offset=".86" stop-color="white"/>
-<stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
-<mask id="overlap" maskUnits="userSpaceOnUse" x="800" y="548" width="350" height="360">
-<ellipse cx="1010" cy="722" rx="152" ry="87" fill="url(#lamp-edge)"/></mask>
+<path d="M-12 710L525 726L845 740L1069 750L1072 724
+Q980 715 919 679Q902 668 921 648Q950 585 1015 569
+L1033 513Q1035 510 1038 511Q1042 445 1070 413Q1076 401 1093 395
+L1094 99Q1095 21 1007 0V-12H1130V1410H-12Z"/></clipPath>
+<clipPath id="beneath-lamp"><path d="M-480 -80H1210V525H1040L1015 569
+Q950 585 921 648Q902 668 919 679Q980 715 1072 724H1210V1440H-480Z"/></clipPath>
+<clipPath id="table-shadow"><path d="M0 785L1040 813L1122 851V1410H0Z"/></clipPath>
+<clipPath id="valley-rim">
+<path d="M-20 366H678L692 449L675 456L664 457L643 470L630 472L621 477L608 497
+L580 513L565 513L545 521L535 529L514 536L502 556L480 565L468 568L442 565
+L409 577L385 588L363 603L337 613L309 609L271 618L248 637L204 667L157 702L-20 763Z"/></clipPath>
+<clipPath id="rear-valley">
+<path d="M-15 400H686V456L611 437L583 444L555 447L531 455L509 450L467 465
+L418 486L365 514L267 522L220 507L171 490L128 465L70 452L32 462L-15 456Z"/></clipPath>
 <linearGradient id="night-border" x2="0" y2="1">
 <stop stop-color="#010308"/><stop offset=".1" stop-color="#010308" stop-opacity="0"/>
 <stop offset=".88" stop-color="#010308" stop-opacity="0"/><stop offset="1" stop-color="#010308"/>
 </linearGradient>
 <linearGradient id="work-shade"><stop stop-color="#020408" stop-opacity=".93"/>
-<stop offset=".32" stop-color="#020408" stop-opacity=".74"/>
+<stop offset=".36" stop-color="#020408" stop-opacity=".79"/>
 <stop offset=".54" stop-color="#020408" stop-opacity="0"/></linearGradient>
 <radialGradient id="honey"><stop stop-color="#ffffe0"/><stop offset=".27" stop-color="#ffbe64" stop-opacity=".6"/>
 <stop offset="1" stop-color="#ff722b" stop-opacity="0"/></radialGradient>
@@ -28,15 +36,51 @@ Q928 605 1014 572L1040 471Q1050 427 1096 392V-10H1135V1410H-10Z"/></clipPath>
 <linearGradient id="comet"><stop stop-color="white"/><stop offset="1" stop-color="#b8cfff" stop-opacity="0"/></linearGradient>
 <radialGradient id="lamplight"><stop stop-color="#ffd98a" stop-opacity=".39"/>
 <stop offset="1" stop-color="#ffbe72" stop-opacity="0"/></radialGradient>
-<filter id="defocus" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>"""
+<filter id="defocus" x="-50%" width="200%" y="-50%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
+<radialGradient id="window-haze">
+<stop stop-color="#ffca91" stop-opacity=".51"/><stop offset="1" stop-color="#ffbc72" stop-opacity="0"/></radialGradient>
+<linearGradient id="text-fade" x2="0" y2="1">
+<stop stop-color="#ffffff" stop-opacity="0"/><stop offset=".17" stop-color="#fff"/></linearGradient>
+<mask id="desk-type"><rect y="610" width="960" height="542" fill="url(#text-fade)"/></mask>
+<linearGradient id="ice-rim"><stop stop-color="#65bfff" stop-opacity="0"/>
+<stop offset=".5" stop-color="#e8fbff" stop-opacity=".89"/><stop offset="1" stop-color="#61adfd" stop-opacity="0"/></linearGradient>"""
 
 CABIN_CSS = """
-.ridge{animation:ridge 21s ease-in-out infinite;transform-origin:720px 355px}
-@keyframes ridge{0%,100%{transform:scale(1.014) translate(-3px,0)}
-  50%{transform:scale(1.041) translate(7px,2px)}}
-.workbench{transform:translate(-17px,-16px);animation:workbench 21s ease-in-out infinite}
-@keyframes workbench{0%,100%{transform:translate(-10px,-11px)}
-  50%{transform:translate(-39px,-38px)}}
+.mountain-view{transform-origin:733px 414px;animation:look-out 15s cubic-bezier(.41,0,.38,1) infinite}
+@keyframes look-out{
+ 0%,100%{transform:translate(-1px,0) scale(1.01)}
+ 64%{transform:translate(-25px,-11px) scale(1.105)}}
+.workbench{transform-origin:965px 898px;animation:to-window 15s cubic-bezier(.41,0,.38,1) infinite}
+@keyframes to-window{
+ 0%,100%{transform:translate(-5px,-5px) scale(1.002)}
+ 66%{transform:translate(-20px,-22px) scale(1.124)}}
+.lens{animation:pull-focus 15s ease-in-out infinite}
+@keyframes pull-focus{
+ 0%,35%,100%{filter:blur(0)}
+ 55%,82%{filter:blur(1.95px)}}
+.valley-roll{animation:valley-roll linear infinite}
+@keyframes valley-roll{from{transform:translateX(-768px)}to{transform:translateX(0)}}
+.hillwind{animation:hillwind ease-in-out infinite;transform-origin:376px 177px}
+@keyframes hillwind{
+ 0%,100%{transform:translateY(6px) scaleY(.92)}
+ 48%{transform:translateY(-13px) scaleY(1.15)}}
+.foehn{animation:foehn 15s ease-in-out infinite;opacity:.26}
+@keyframes foehn{0%,30%,74%,100%{opacity:.14}43%,62%{opacity:.42}85%{opacity:.66}}
+.sill-glint{animation:sill-glint 15s ease-in-out infinite;opacity:0}
+@keyframes sill-glint{0%,39%,65%,79%,100%{opacity:0;transform:translate(690px,731px)}
+ 49%,88%{opacity:1;transform:translate(904px,742px)}
+ 57%,95%{opacity:0;transform:translate(1120px,751px)}}
+.gilding{opacity:.11;animation:gold-swirl 15s ease-in-out infinite}
+@keyframes gold-swirl{
+ 0%,41%,79%,100%{opacity:.05;transform:translate(-64px,-24px) scale(.78)}
+ 50%{opacity:.9;transform:translate(-15px,9px) scale(1.12)}
+ 61%{opacity:.06;transform:translate(85px,55px) scale(.82)}
+ 85%{opacity:.73;transform:translate(-13px,8px) scale(1.12)}
+ 93%{opacity:.04;transform:translate(-188px,-59px) scale(.96)}}
+.catch-gold{animation:catch-gold 15s linear infinite;opacity:0}
+@keyframes catch-gold{
+ 0%,43%,57%,83%,96%,100%{opacity:0}
+ 49%{opacity:.64}88%{opacity:.28}}
 .broadcast{opacity:0;animation:broadcast 4.4s ease-out infinite}
 @keyframes broadcast{0%{opacity:0;transform:scale(.1)}6%{opacity:1}
  54%,100%{transform:scale(1.53);opacity:0}}
@@ -46,9 +90,6 @@ CABIN_CSS = """
 @keyframes heat{0%,100%{opacity:.14}47%{opacity:.54}}
 .hill-light{opacity:.32;animation:approach 8s ease-in-out infinite}
 @keyframes approach{0%,27%,100%{opacity:.05;transform:scale(.5)}12%{opacity:1;transform:scale(1.24)}}
-.plume{animation:mist 28s ease-in-out infinite}
-@keyframes mist{0%,100%{transform:translate(-39px,13px);opacity:.35}
- 47%{transform:translate(69px,-6px);opacity:.73}}
 .blink{animation:twinkle 4s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.18}50%{opacity:.96}}
 .shooting-star{opacity:0;animation:streak 12s linear infinite}
@@ -75,28 +116,51 @@ def dots(rng, kind, count, left, top, right, bottom, size, duration):
     return "".join(dots)
 
 
-def cabin(image):
+def cloudbank(x, y, width, height, opacity, cycle, offset, lift, mirror=False):
+    """Advect a periodic volume by exactly one tile, with a separate updraft clock."""
+    # Keep enough tiles on both sides of the mountain cutout for the entire loop.
+    tiles = ''.join(f'<use href="#billow" x="{768*i}"/>' for i in range(-1,3))
+    sx = width/768
+    if mirror:
+        x += width
+        sx *= -1
+    return f"""<g transform="translate({x} {y}) scale({sx:.6f} {height/224:.6f})" opacity="{opacity}">
+<g class="hillwind" style="animation-duration:{lift}s;animation-delay:-{offset}s">
+<g class="valley-roll" style="animation-duration:{cycle}s;animation-delay:-{offset}s">{tiles}</g></g></g>"""
+
+
+def cabin(uri):
     rng = Random(1147)
     stars = dots(rng,"blink",45,25,53,1040,265,1.52,4)
-    snow = dots(rng,"snow",65,64,120,1200,518,1.6,7)
-    flakes = dots(rng,"snow",15,160,143,1300,538,3,3.4)
+    snow = dots(rng,"snow",54,64,160,1200,518,1.6,7)
+    flakes = dots(rng,"snow",11,160,263,1300,538,3,3.4)
     dust = dots(rng,"dust",22,662,687,1102,1010,1.9,9)
     steps = []
     for i, (x, y) in enumerate([(799,635),(905,583),(795,540),(944,476),(880,451),(907,416)]):
         steps.append(f'<g transform="translate({x} {y})">'
                      f'<circle class="hill-light" style="animation-delay:{i*.4-2}s" r="25" fill="url(#honey)"/></g>')
-    defs = GLASS + f"""
-<image id="lab" href="{image}" x="0" y="0" width="1122" height="1402"/>
-<radialGradient id="fog-bank"><stop stop-color="#bbd9fa" stop-opacity=".28"/>
-<stop offset="1" stop-color="#b4d2ef" stop-opacity="0"/></radialGradient>"""
+    folds, plane, glide = glider.glider()
+    defs = GLASS + folds + f"""
+<image id="billow" href="{uri('valley')}" width="768" height="224"/>
+<image id="window-desk" href="{uri('loft')}" width="1122" height="1402"/>"""
     body = f"""<rect width="960" height="1152" fill="#010308"/>
 <g transform="translate(-4 -12) scale(.896)">
-<g class="ridge"><use href="#lab"/>
+<g class="lens"><g class="mountain-view">
+<image href="{uri('range')}" width="1122" height="864"/>
+<g clip-path="url(#rear-valley)">
+{cloudbank(0,400,436,117,.51,42,12,12)}
+{cloudbank(0,432,690,131,.54,34,20,14)}</g>
+<g clip-path="url(#valley-rim)">
+{cloudbank(0,458,535,169,.52,27,6,10)}
+{cloudbank(60,486,766,195,.85,25,9,13)}
+{cloudbank(20,512,581,201,.82,17,12,10)}
+{cloudbank(0,539,896,264,.93,19,5,7.8)}
+{cloudbank(0,600,730,250,.81,13.5,13,8.3)}</g>
 <g fill="#f7f9ff">{stars}</g>
 <g transform="translate(650 72) rotate(-24)">
 <g class="shooting-star"><path d="M0 0H158" stroke="url(#comet)" stroke-width="1.4"/>
 <circle r="1.9" fill="#fff"/></g></g>
-<g transform="translate(802 221)" fill="url(#ruby)">
+<g transform="translate(800 221)" fill="url(#ruby)">
 <g class="beacon-red"><circle r="32"/><ellipse rx="88" ry="2"/></g>
 <g fill="none" stroke="#ff976b" stroke-width="1.8" opacity=".8">
 <path class="broadcast" d="M-80-48Q0-137 80-48"/>
@@ -105,25 +169,32 @@ def cabin(image):
 <ellipse cx="814" cy="405" rx="67" ry="26"/><circle cx="908" cy="422" r="28"/>
 <ellipse cx="352" cy="508" rx="69" ry="9"/></g>
 {''.join(steps)}
-<g fill="url(#fog-bank)" class="plume">
-<ellipse cx="155" cy="559" rx="285" ry="45"/>
-<ellipse cx="357" cy="562" rx="154" ry="53"/>
-<ellipse cx="476" cy="512" rx="200" ry="35"/></g></g>
-<g fill="#e7f4ff" opacity=".79">{snow}</g>
-<g fill="#fff" opacity=".72" filter="url(#defocus)">{flakes}</g>
+
+</g></g>
+<g fill="#e7f4ff" opacity=".82">{snow}</g>
 <g class="workbench">
-<use href="#lab" mask="url(#overlap)"/>
-<g clip-path="url(#cabin-edge)"><use href="#lab"/></g>
+<g clip-path="url(#cabin-edge)"><use href="#window-desk"/></g>
+<ellipse cx="1010" cy="691" rx="191" ry="111" fill="url(#lamplight)" opacity=".81"/>
+<ellipse cx="970" cy="738" rx="322" ry="57" fill="url(#window-haze)" class="foehn"/>
+<g class="sill-glint"><ellipse rx="128" ry="1.3" fill="url(#ice-rim)" transform="rotate(2.5)"/></g>
 <ellipse cx="913" cy="805" rx="293" ry="155" transform="rotate(-32 913 805)" fill="url(#lamplight)" class="window-heat"/>
 <g fill="url(#honey)" class="window-heat">
 <ellipse cx="1007" cy="693" rx="183" ry="57"/><ellipse cx="1014" cy="683" rx="110" ry="7"/>
 <ellipse cx="996" cy="824" rx="39" ry="7"/></g>
-<g fill="#ffdfaa">{dust}</g>
+<g fill="#fff" opacity=".62" filter="url(#defocus)">{flakes}</g>
 <g fill="url(#ruby)" transform="translate(985 1092)"><ellipse class="blink" rx="31" ry="13"/></g>
+<g clip-path="url(#beneath-lamp)">{plane}</g>
+<g fill="url(#glide-halo)" class="catch-gold">
+<ellipse cx="960" cy="700" rx="160" ry="101"/>
+<ellipse cx="949" cy="695" rx="201" ry="2.8"/></g>
+<g fill="#ffdfaa">{dust}</g>
+<g transform="translate(851 756)"><g class="gilding" fill="#ffe5c1">
+{dots(rng,'dust',28,-79,-73,158,99,2.3,3)}</g></g>
 </g></g>
-<rect y="673" width="960" height="479" fill="url(#work-shade)"/>
+<rect y="610" width="960" height="542" fill="url(#work-shade)" mask="url(#desk-type)"/>
 <rect width="960" height="1152" fill="url(#night-border)"/>"""
-    return defs, body, CABIN_CSS
+    return defs, body, CABIN_CSS + glide
+
 
 STREET_CSS = """
 .street{transform-origin:720px 426px;animation:home 18s ease-in-out infinite}
