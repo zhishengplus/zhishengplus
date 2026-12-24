@@ -6,8 +6,12 @@ from random import Random
 # The window, lab and ridge share a single coordinate system in the 1122 x 1402 plate.
 # The foreground moves up and left, always overlapping the original window sill.
 GLASS = """<clipPath id="cabin-edge">
-<path d="M-10 720L640 740L1110 754V722C1048 722 949 705 912 672
+<path d="M-10 720L640 740L945 748L943 694Q920 683 912 672
 Q928 605 1014 572L1040 471Q1050 427 1096 392V-10H1135V1410H-10Z"/></clipPath>
+<radialGradient id="lamp-edge"><stop offset=".86" stop-color="white"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="overlap" maskUnits="userSpaceOnUse" x="800" y="548" width="350" height="360">
+<ellipse cx="1010" cy="722" rx="152" ry="87" fill="url(#lamp-edge)"/></mask>
 <linearGradient id="night-border" x2="0" y2="1">
 <stop stop-color="#010308"/><stop offset=".1" stop-color="#010308" stop-opacity="0"/>
 <stop offset=".88" stop-color="#010308" stop-opacity="0"/><stop offset="1" stop-color="#010308"/>
@@ -106,6 +110,7 @@ def cabin(image):
 <g fill="#e7f4ff" opacity=".79">{snow}</g>
 <g fill="#fff" opacity=".72" filter="url(#defocus)">{flakes}</g>
 <g class="workbench">
+<use href="#lab" mask="url(#overlap)"/>
 <g clip-path="url(#cabin-edge)"><use href="#lab"/></g>
 <ellipse cx="913" cy="805" rx="293" ry="155" transform="rotate(-32 913 805)" fill="url(#lamplight)" class="window-heat"/>
 <g fill="url(#honey)" class="window-heat">
