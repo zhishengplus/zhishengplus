@@ -250,7 +250,7 @@ def hero(m):
 <g class="wide">
 {title("枳生天气",64,129,67,WHITE,1.5)}
 {arrow(365,86,1.15)}
-{text("分钟级降水、台风路径和穿搭建议。打开就能看。",68,186,23,WHITE)}
+{text("出门前，我想知道几点下雨、该穿什么。",68,186,23,WHITE)}
 <g transform="translate(888 0)">
 {text(stats,0,58,20,WHITE,family="mono",weight=600,track=1,anchor="end")}
 {text(version,0,92,18,FOG,family="mono",anchor="end")}
@@ -259,7 +259,7 @@ def hero(m):
 <g class="small">
 {title("枳生天气",64,134,78,WHITE)}
 {arrow(404,84,1.4)}
-{text("开源天气应用，免登录，无广告。",68,203,34,WHITE)}
+{text("几点下雨，出门穿什么？",68,203,34,WHITE)}
 {text(stats,896,128,35,WHITE,family="mono",anchor="end",weight=600)}</g>
 </g>"""
     astronaut = cinematics.spacewalk(picture("eva",-206,-154.5,412,309))
@@ -277,9 +277,9 @@ def hero(m):
 
 
 PROJECTS = {
-    "logbook": ("02", "DSH PLUGIN", "项目书架", "项目是书，会话是书里的章节。", "一本书，一个工作区"),
-    "flight": ("03", "CHROME", "雅译", "用自己的密钥，读双语网页。", "网页双语对照翻译"),
-    "audio": ("04", "WINDOWS", "枳生桌签", "录音变待办，点开就能回听原话。", "从录音中提取待办"),
+    "logbook": ("02", "DSH PLUGIN", "项目书架", "DSH 的侧栏里，一个项目一本书。", "一个项目一本书"),
+    "flight": ("03", "CHROME", "雅译", "网页翻成中文，原文也留着。", "原文和译文对照着看"),
+    "audio": ("04", "WINDOWS", "枳生桌签", "开会时录音，会后自动列待办。", "开完会，待办就列好了"),
 }
 
 
@@ -380,9 +380,9 @@ def ground_title(words, x, y, size, *, color=WHITE, bold=False, small=None):
 
 def arrival():
     defs, scene, motion = ground.cabin(uri("arrival"))
-    notes = [("02", "翻开章节，接着上次聊。"),
-             ("03", "译文旁边，保留原句。"),
-             ("04", "点开待办，回听原话。")]
+    notes = [("02", "翻到昨天那章，接着聊。"),
+             ("03", "选中一句，点「译」就行。"),
+             ("04", "周几交来着？点开回听。")]
     body = f"""{scene}
 <path d="M36 0V78h18" stroke="#8091a6" stroke-width="1.3" fill="none"/>
 <circle cx="36" cy="78" r="5" fill="{ORANGE}"/>
@@ -394,7 +394,7 @@ def arrival():
 {ground_title("我是枳生，独立开发者。",68,265,28,small=35)}
 <g fill="{ORANGE}"><path d="M68 727l11-21h9l-11 21zm15 0 11-21h9l-11 21zm15 0 11-21h9l-11 21z"/></g>
 {text("WORKBENCH",134,725,22,FOG,family="mono",weight=650,track=3)}
-{ground_title("留一条回去的路",65,808,48,bold=True,small=53)}
+{ground_title("我的工作台",65,808,55,bold=True,small=62)}
 """
     for i, (num, line) in enumerate(notes):
         y = 881 + 65*i
@@ -405,25 +405,25 @@ def arrival():
 .ping{transform-origin:36px 78px;animation:ping 4.4s ease-out infinite;opacity:.5}
 @keyframes ping{0%{transform:scale(.2);opacity:1}55%,100%{transform:scale(1.6);opacity:0}}
 """
-    return svg("返回地面 · 我是枳生，独立开发者。桌上的项目书架能接上之前的会话，雅译让你对照原句，枳生桌签能从待办跳回录音。",
+    return svg("返回地面 · 我的工作台。点开书架上的章节接着聊，选中一句让雅译翻译，点桌签上的待办回听原话。",
                960,1152,body,defs=defs,css=motion)
 
 
 def homeward():
     screenshots = "data:image/webp;base64," + base64.b64encode((ASSETS / "weather.webp").read_bytes()).decode()
-    defs, scene, motion = ground.street(uri("homeward"),screenshots)
+    defs, scene, motion = ground.street(uri("asphalt"),screenshots)
     body = f"""{scene}
 <path d="M36 0V38h18" stroke="#526073" fill="none"/>
 <path d="M32 34h8v8h-8z" fill="{ORANGE}"/>
 {text("01",68,47,23,ORANGE,family="mono",weight=700,track=2)}
 {text("ZHISHENG WEATHER",128,47,22,FOG,family="mono",weight=600,track=3)}
-{ground_title("雨还要下多久？",64,133,61,bold=True,small=68)}
-{ground_title("点开读数，就能查到来源。缺测的时段，我会留空。",68,191,24,color="#e3edf7",small=32)}
+{ground_title("现在走，还是等雨小点？",64,133,61,bold=True,small=68)}
+{ground_title("点开「短时降水」，看看接下来两小时的雨势。",68,191,24,color="#e3edf7",small=32)}
 <g class="wide">
 {text("Android  /  Kotlin + Compose",70,772,20,FOG,family="mono")}
 {text("iOS  /  Swift · 开发中",514,772,20,FOG,family="mono")}</g>
 <g class="small">{text("Kotlin + Compose    /    iOS · Swift 开发中",68,773,30,FOG)}</g>"""
-    return svg("枳生天气实机画面 · 雨还要下多久？点开读数可以查看来源，缺测的时段留空。Android 版使用 Kotlin 和 Compose，iOS 版正用 Swift 开发。",
+    return svg("枳生天气实机画面 · 现在走，还是等雨小点？短时降水能看接下来两小时的雨势。Android 版使用 Kotlin 和 Compose，iOS 版正用 Swift 开发。",
                960,800,body,defs=defs,css=motion)
 
 
@@ -446,31 +446,15 @@ def actions():
 
 
 def daybreak():
-    defs, effects, animation = cinematics.station(False)
-    defs += """<radialGradient id="solar-dawn">
-<stop stop-color="#fff"/><stop offset=".21" stop-color="#fff4ad" stop-opacity=".86"/>
-<stop offset="1" stop-color="#ffbc36" stop-opacity="0"/></radialGradient>
-<linearGradient id="blue-hour" x2="0" y2="1">
-<stop stop-color="#06101c"/><stop offset=".33" stop-color="#06101c" stop-opacity="0"/>
-<stop offset=".65" stop-color="#06101c" stop-opacity="0"/><stop offset="1" stop-color="#010308" stop-opacity=".78"/></linearGradient>"""
-    body = f"""<rect width="960" height="400" fill="#06101c"/>
-<g class="morning">{picture("firstlight",0,0,960,400)}{effects}
-<g transform="translate(607 220)"><g class="afterglow" fill="url(#solar-dawn)">
-<circle r="61" opacity=".63"/><ellipse rx="158" ry="3"/><ellipse rx="62" ry="9"/>
-</g></g></g>
-<rect width="960" height="400" fill="url(#blue-hour)"/>
-{title("看天气，也看见天空。",62,194,46,"#0d1a2a",1)}
+    defs, scene, animation = ground.first_light(uri("ridge"),uri("firstlight"))
+    _, birds, soar = cinematics.station(False)
+    body = f"""{scene}{birds}
+{title("雨停了，走吧。",62,194,48,"#0d1a2a",1)}
 {text("ZHISHENG",65,341,23,WHITE,family="mono",weight=700,track=4)}
 <path d="M237 333H282" stroke="{ORANGE}" stroke-width="2"/>
 {text("BACK TO ORBIT",308,341,22,WHITE,family="mono",track=3,weight=600)}
 <path d="M545 346v-25m-10 10 10-10 10 10" stroke="{WHITE}" stroke-width="2.5" fill="none"/>"""
-    animation += """
-.afterglow{animation:clear 10s ease-in-out infinite}
-@keyframes clear{0%,100%{opacity:.13;transform:scale(.65)}52%{opacity:.88;transform:scale(1.18)}}
-.morning{animation:daybreak 20s ease-in-out infinite;transform-origin:685px 230px}
-@keyframes daybreak{0%,100%{transform:scale(1.012)}50%{transform:scale(1.08)}}
-"""
-    return svg("天亮了。看天气，也看见天空。返回页首。",960,400,body,defs=defs,css=animation)
+    return svg("雨停了，走吧。回到页首。",960,400,body,defs=defs,css=animation+soar)
 
 
 def build(m):

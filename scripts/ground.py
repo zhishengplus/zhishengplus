@@ -2,6 +2,8 @@
 
 from random import Random
 
+import crossing
+
 
 # The window, lab and ridge share a single coordinate system in the 1122 x 1402 plate.
 # The foreground moves up and left, always overlapping the original window sill.
@@ -180,6 +182,8 @@ def street(image, gallery):
 <stop offset=".78" stop-color="#060709"/><stop offset="1" stop-color="#ab673b"/></linearGradient>
 <filter id="device-shadow" x="-.5" y="-.3" width="2" height="1.6">
 <feGaussianBlur stdDeviation="19"/></filter>"""
+    extra, people, tracks = crossing.crossing()
+    defs += extra
     rain = []
     for args in ((303,15,1.35,.87,.21),(123,29,.74,1,.28),(34,54,.47,1.25,.26)):
         tile, sheet = shower(rng,*args)
@@ -210,6 +214,7 @@ def street(image, gallery):
 <circle cx="881" cy="413" r="20"/><ellipse cx="945" cy="515" rx="55" ry="18"/>
 <ellipse cx="746" cy="667" rx="50" ry="134" opacity=".43"/></g>
 <g fill="none" stroke="#ffd19e" stroke-width="1.3">{''.join(ripples)}</g>
+{people}
 </g>
 {''.join(rain)}
 <rect width="960" y="0" height="110" fill="#010308"/>
@@ -218,4 +223,73 @@ def street(image, gallery):
 {phone("hourly",283,261,444,186,.664)}
 {phone("forecast",76,232,1541,254,.747)}
 """
-    return defs,body,STREET_CSS
+    return defs,body,STREET_CSS+tracks
+
+
+def first_light(ridge, bright):
+    """The bare ridge occludes the disk. Only the cloud field below it receives sunlit detail."""
+    defs = """<clipPath id="above-ridge">
+<path d="M0 0H960V218H713L696 225L678 223L670 227L661 224L651 226L644 223L637 225L628 223
+L624 225L616 224L610 226L603 224L595 225L588 222L579 225L568 222L562 224L555 221L544 225L532 222
+L508 223L480 217H0Z"/></clipPath>
+<linearGradient id="early" x2="0" y2="1">
+<stop stop-color="#06101c"/><stop offset=".32" stop-color="#06101c" stop-opacity="0"/>
+<stop offset=".7" stop-color="#06101c" stop-opacity="0"/><stop offset="1" stop-color="#010308" stop-opacity=".86"/></linearGradient>
+<linearGradient id="first-heat" x2="0" y2="1">
+<stop stop-color="#245388" stop-opacity="0"/><stop offset=".33" stop-color="#82acd3" stop-opacity=".45"/>
+<stop offset=".50" stop-color="#ffd39d" stop-opacity=".76"/><stop offset=".58" stop-color="#ffab5b" stop-opacity=".26"/>
+<stop offset=".69" stop-color="#ffe5b1" stop-opacity="0"/></linearGradient>
+<linearGradient id="summits" x2="0" y2="1"><stop offset=".57" stop-color="white" stop-opacity="0"/>
+<stop offset=".64" stop-color="white"/></linearGradient>
+<mask id="highlights"><rect width="960" height="400" fill="url(#summits)"/></mask>
+<radialGradient id="solar-corona"><stop stop-color="#fffed8"/>
+<stop offset=".11" stop-color="#fff1a0" stop-opacity=".91"/><stop offset=".26" stop-color="#ffb94e" stop-opacity=".67"/>
+<stop offset=".64" stop-color="#ff9148" stop-opacity=".21"/><stop offset="1" stop-color="#ff8e29" stop-opacity="0"/></radialGradient>
+<radialGradient id="sun-ray"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#ffca6a" stop-opacity="0"/></radialGradient>
+<radialGradient id="cloud-fog"><stop stop-color="#fff3e3" stop-opacity=".38"/>
+<stop offset="1" stop-color="#ffe5bc" stop-opacity="0"/></radialGradient>"""
+    rays = ''.join(f'<ellipse rx="{[73,54,90,41][i%4]}" ry="{[1.4,.7,2.1,.8][i%4]}" '
+                   f'transform="rotate({18*i})"/>' for i in range(10))
+    body = f"""<g class="break-camera">
+<image href="{ridge}" width="960" height="400" preserveAspectRatio="none"/>
+<image href="{bright}" class="snowline" mask="url(#highlights)" width="960" height="400" preserveAspectRatio="none"/>
+<rect class="snowline" width="960" height="400" fill="url(#first-heat)"/>
+<g clip-path="url(#above-ridge)">
+<g class="climb" transform="translate(626 185)">
+<circle r="159" fill="url(#solar-corona)"/><ellipse rx="256" ry="50" fill="url(#solar-corona)" opacity=".66"/>
+<circle r="13" fill="#fffbc7"/><circle r="11.8" fill="white"/></g></g>
+<g class="climb" transform="translate(626 185)">
+<g class="break-flare">
+<g fill="url(#sun-ray)" opacity=".41">{rays}</g>
+<ellipse rx="222" ry="2" fill="url(#sun-ray)"/>
+<ellipse rx="114" ry="8" fill="url(#sun-ray)" opacity=".57"/>
+<circle r="39" fill="url(#sun-ray)" opacity=".54"/></g></g>
+<g class="dawn-clouds" fill="url(#cloud-fog)">
+<ellipse cx="372" cy="324" rx="205" ry="34"/><ellipse cx="562" cy="301" rx="119" ry="23"/>
+<ellipse cx="153" cy="339" rx="172" ry="42"/></g>
+<g class="mast-signal" transform="translate(809 192)"><circle r="6" fill="#ff4a1e" opacity=".28"/>
+<circle r="1.6" fill="#ffdeb0"/></g></g>
+<rect width="960" height="400" fill="url(#early)"/>"""
+    # Sunlight fades through blue hour before the hidden reset. No reversed motion.
+    css = """
+.climb{animation:climb 13.5s linear infinite}
+@keyframes climb{
+ 0%{transform:translate(592px,248px);opacity:0}
+ 12%{transform:translate(601px,233px);opacity:1}
+ 63%{transform:translate(643px,165px);opacity:1}
+ 78%{transform:translate(656px,144px);opacity:.93}
+ 96%,99.95%{transform:translate(672px,117px);opacity:0}
+ 100%{transform:translate(592px,248px);opacity:0}}
+.break-flare{animation:break-flare 13.5s ease-in-out infinite}
+@keyframes break-flare{0%,8%,96%,100%{opacity:0}17%{opacity:1}46%{opacity:.41}70%{opacity:.62}}
+.snowline{animation:morning-grade 13.5s ease-in-out infinite;opacity:.94}
+@keyframes morning-grade{0%,100%{opacity:0}20%{opacity:.6}59%,75%{opacity:1}}
+.break-camera{animation:cloud-pan 27s ease-in-out infinite;transform-origin:680px 223px}
+@keyframes cloud-pan{0%,100%{transform:scale(1.01)}50%{transform:scale(1.073)}}
+.dawn-clouds{animation:roll-mist 18s ease-in-out infinite}
+@keyframes roll-mist{0%,100%{transform:translate(-64px,8px);opacity:.23}
+ 57%{transform:translate(94px,-11px);opacity:.89}}
+.mast-signal{animation:transmit 4.4s linear infinite}
+@keyframes transmit{0%,4%,12%,16%,100%{opacity:.02}2%,14%{opacity:1}}
+"""
+    return defs, body, css
