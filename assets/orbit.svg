@@ -272,7 +272,7 @@
 <path d="M0 26L26 0M1 0H26V25"/></g>
 <text x="68" y="186" class="sans" font-size="23" font-weight="400" letter-spacing="0" text-anchor="start" fill="#f6f9ff">出门前，我想知道几点下雨、该穿什么。</text>
 <g transform="translate(888 0)">
-<text x="0" y="58" class="mono" font-size="20" font-weight="600" letter-spacing="1" text-anchor="end" fill="#f6f9ff">374 STARS</text>
+<text x="0" y="58" class="mono" font-size="20" font-weight="600" letter-spacing="1" text-anchor="end" fill="#f6f9ff">377 STARS</text>
 <text x="0" y="92" class="mono" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end" fill="#c1d0e2">v0.1.7.3</text>
 <text x="0" y="185" class="sans" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end" fill="#c1d0e2">开源  /  无广告  /  免登录</text>
 </g></g>
@@ -281,6 +281,6 @@
 <g transform="translate(404 84) scale(1.4)" fill="none" stroke="#ff692c" stroke-width="4">
 <path d="M0 26L26 0M1 0H26V25"/></g>
 <text x="68" y="203" class="sans" font-size="34" font-weight="400" letter-spacing="0" text-anchor="start" fill="#f6f9ff">几点下雨，出门穿什么？</text>
-<text x="896" y="128" class="mono" font-size="35" font-weight="600" letter-spacing="0" text-anchor="end" fill="#f6f9ff">374 STARS</text></g>
+<text x="896" y="128" class="mono" font-size="35" font-weight="600" letter-spacing="0" text-anchor="end" fill="#f6f9ff">377 STARS</text></g>
 </g>
 </svg>
